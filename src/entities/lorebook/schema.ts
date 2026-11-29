@@ -303,6 +303,7 @@ export interface LorebookBody {
    * single field so they can never disagree (`vectorizedRecursionOk` in `engine/types.ts`).
    */
   vectorizedRecursion?: boolean;
+  /** Whole-book token cap; 0 means no limit. */
   tokenBudget: number;
   budgetMode: "token" | "entry";
   entryBudget: number;

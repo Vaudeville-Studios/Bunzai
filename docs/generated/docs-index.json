@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-07",
+  "generated": "2026-11-29",
   "count": 143,
   "docs": [
     {
@@ -2110,25 +2110,38 @@
         "guide/importing",
         "reference/ui"
       ],
-      "semanticSummary": "Get started with the source checkout that is available today, choose a theme preset or skip the first-run choices, learn the Studio rooms, and bring a file into the Library. Bunzai does not currently have a published release, so this walkthrough points to the pinned Bun version and recursive submodule setup. The wizard can be revisited through Settings only for the choices the Studio retains; it does not limit what you can create. The Library receipt lets you choose which parsed pieces to keep before import writes them. Its separate Start fresh door creates a blank character. A provider is only needed when you submit a scene turn, not for local import, editing, or conversion.",
+      "semanticSummary": "Install the published Bunzai app, complete or skip the first-run wizard, learn the Studio rooms, and import supported files through a receipt before writing them. Bunzai is a local app with its own library, separate from the hosted RoleCall service; no RoleCall account or subscription is required and the libraries do not automatically sync. Downloaded app users do not need Bun or Git. The wizard asks about theme, piece kinds, publish targets and accent. Skip all uses defaults; retained choices remain editable in Settings. The Dock gathers Workbench for editing, Library for browsing and imports, and Press for staged exports. Import reads files first, lets users uncheck readable pieces, and writes only checked items; Not now cancels without importing. The empty Library also offers Start fresh to create a blank character. Pieces stay encrypted in the studio folder and remote access is opt-in. Local import, editing and conversion need no model connection; AI scene replies use a separately configured provider or local model with any provider charges separate.",
       "topics": [
-        "source installation",
-        "one-time first-run wizard",
+        "published app installation",
+        "Bunzai and RoleCall",
+        "first-run wizard",
         "Dock rooms",
-        "Library import receipt",
-        "encrypted studio folder"
+        "Library import receipt"
       ],
       "anchors": [
+        {
+          "text": "Bunzai and RoleCall",
+          "slug": "bunzai-and-rolecall",
+          "level": 2,
+          "summary": "Bunzai is a local app for characters, lorebooks, presets, conversion and AI scenes. Its library stays on the computer and does not automatically sync with the separate hosted RoleCall app. Installing it needs no RoleCall account or subscription. Supported files can move between the apps through import and export. Local editing needs no model connection; AI replies require a provider or local model, with any provider charges separate.",
+          "topics": [
+            "local library",
+            "separate hosted RoleCall",
+            "import and export",
+            "provider costs"
+          ],
+          "children": []
+        },
         {
           "text": "The short version",
           "slug": "the-short-version",
           "level": 2,
-          "summary": "There is no published Bunzai release yet. The available path is a source checkout using Bun 1.4.2: clone with recursive submodules, install the lockfile dependencies, and run the local Studio with bun run dev. The server prints its loopback address, normally 127.0.0.1:8321. A new studio opens the first-run wizard and then the Library, where you can import a supported file or create a blank character. See the illustrated installation guide for platform-specific Bun instructions, backups, updates, and troubleshooting.",
+          "summary": "Download the app for your system from the Bunzai download page. Windows users open Bunzai.exe rather than a source archive and need no Bun or Git. The installation guide covers platforms, optional source setup, backups and troubleshooting. Pieces live encrypted in library.db in the studio folder, normally Documents/Bunzai Studio; remote access is opt-in. Complete or skip the first-run wizard, then use the Library import door and receipt to select what is saved. Configure a provider only for AI scene replies.",
           "topics": [
-            "no public release",
-            "Bun 1.4.2",
-            "recursive clone",
-            "bun run dev"
+            "published download",
+            "Bunzai.exe",
+            "encrypted studio",
+            "import receipt"
           ],
           "children": []
         },
@@ -2174,10 +2187,11 @@
           "text": "Tips",
           "slug": "tips",
           "level": 2,
-          "summary": "No release is published yet, so use the pinned source installation. Skip all fills the wizard defaults; retained choices remain editable. The first selected kind sets the initial Library deck. If an import receipt says a file could not be read, it may be unsupported, malformed, or damaged. The formats command lists available adapters, and the CLI UI command accepts a custom studio folder.",
+          "summary": "Published downloads are on GitHub Releases; only source contributors need the pinned Bun version. Skipping the wizard fills defaults and retained choices remain editable. The first selected kind sets the initial Library deck. An unreadable file may be unsupported, malformed or damaged; the formats command lists adapters. The CLI UI command supports a custom studio folder.",
           "topics": [
-            "source checkout",
-            "skip wizard",
+            "published releases",
+            "source contributor tools",
+            "wizard defaults",
             "custom studio folder"
           ],
           "children": []
@@ -6818,7 +6832,7 @@
           "text": "Book settings",
           "slug": "book-settings",
           "level": 2,
-          "summary": "Book settings hold identity categorization matching defaults and injection budget. name description lorebookType as open world character scenario rules utility other genre fandom and tags identify the book. enabled is RoleCall shelf and Press export filter default true deny by absence elsewhere. globalCaseSensitive globalMatchWholeWords globalScanDepth and globalRecursion are book-wide matching defaults entries inherit when null. tokenBudget budgetMode token or entry and entryBudget set the active cap. entries and categories complete the body. LorebookCategory child is id name sortOrder optional enabled folder grouping via entry categoryId.",
+          "summary": "Book settings hold identity categorization matching defaults and injection budget. name description lorebookType as open world character scenario rules utility other genre fandom and tags identify the book. enabled is RoleCall shelf and Press export filter default true deny by absence elsewhere. globalCaseSensitive globalMatchWholeWords globalScanDepth and globalRecursion are book-wide matching defaults entries inherit when null. tokenBudget sets the whole-book token cap, with 0 meaning no limit; budgetMode selects token or entry budgeting and entryBudget caps the entry count. entries and categories complete the body. LorebookCategory child is id name sortOrder optional enabled folder grouping via entry categoryId.",
           "topics": [
             "global matching defaults",
             "tokenBudget budgetMode",
@@ -16845,7 +16859,7 @@
           "text": "Scenes (the library's chats)",
           "slug": "scenes-the-librarys-chats",
           "level": 2,
-          "summary": "Scenes provides encrypted chats, frozen cast, takes, cuts and swipes. Full Chat and Messenger reuse wings. Control Booth applies loadouts with receipts and Undo; tracker state follows reply versions. Dramaturg keeps a separate sealed, revision-guarded conversation with six read-only tools. Runtime owns cancellation, shutdown and pre-egress limits; its four-scene, 32 MiB cache clears on lock/unmount and rejects stale responses. Deterministic-provider UI checks cover tools, reload persistence and floating panels. Narrow scenes use compact portraits and tap actions; the composer uses 16px text, a 5.5rem cap and inline-size refitting. Browser checks cover 375px RoleCall/Paper, editing and bidirectional resize. Physical phones, installed apps, real models and packaged behavior remain unverified. HTTP refusals cap bodies at 64 KiB, cancel oversized reads and preserve status; polling pauses in hidden tabs. Backdrop Pick/Change and picture drops use pack staging; collection selection remains separate. Unreadable writing setups retain their saved selection and error beside the picker until another setup or Run Without Preset is chosen.",
+          "summary": "Scenes provides encrypted chats, frozen cast, takes, cuts and swipes. Full Chat and Messenger reuse wings. Control Booth applies loadouts with receipts and Undo; tracker state follows reply versions. Dramaturg keeps a separate sealed, revision-guarded conversation with six read-only tools. Runtime owns cancellation, shutdown and pre-egress limits; its four-scene, 32 MiB cache clears on lock/unmount and rejects stale responses. Deterministic-provider UI checks cover tools, reload persistence and floating panels. Narrow scenes use compact portraits and tap actions; the composer uses 16px text, a 5.5rem cap and inline-size refitting. Browser checks cover 375px RoleCall/Paper, editing and bidirectional resize. Physical phones, installed apps, real models and packaged behavior remain unverified. HTTP refusals cap bodies at 64 KiB, cancel oversized reads and preserve status; polling pauses in hidden tabs. Backdrop Pick/Change and picture drops use pack staging; collection selection remains separate. Unreadable writing setups retain their saved selection and error beside the picker until another setup or Run Without Preset is chosen. The World add-picker's searchable list scrolls below New Lorebook and search. Final Cut cards retain content height in the scrolling wing.",
           "topics": [
             "Start Scene from a card",
             "World wing, Compendium and Storyboards",

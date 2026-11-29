@@ -148,7 +148,7 @@
 | `globalScanDepth` | `number` | - |  |
 | `globalRecursion` | `boolean` | - |  |
 | `vectorizedRecursion?` | `boolean` | SillyTavern | Whether a `vectorized` entry takes part in recursion, as a source or a target (bug 6, owner decision 2026-09-30). Undefined/absent means true, today's engine behavior, unchanged for every book saved before this existed. No known format (checked: SillyTavern's docs describe no such setting, global or per-book) has an equivalent to round-trip; this is Bunzai-native, beside `globalRecursion` because that is where Bunzai already keeps its own recursion defaults. The engine (`recursion.ts`) and the Workbench's wake map (`wake.ts`) both read this single field so they can never disagree (`vectorizedRecursionOk` in `engine/types.ts`). |
-| `tokenBudget` | `number` | - |  |
+| `tokenBudget` | `number` | - | Whole-book token cap; 0 means no limit. |
 | `budgetMode` | `"token" \| "entry"` | - |  |
 | `entryBudget` | `number` | - |  |
 | `entries` | `LorebookEntry[]` | - |  |

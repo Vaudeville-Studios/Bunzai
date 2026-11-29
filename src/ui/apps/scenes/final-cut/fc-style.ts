@@ -9,6 +9,8 @@ import { rcScope } from "../rc-chrome";
 
 const SHARED = `
 .scs .fc-wing{gap:0}
+/* cards clip their overflow, which lets a flex column shrink them to slivers; the wing scrolls instead (VVS-942) */
+.scs .fc-wing>*{flex-shrink:0}
 .scs .fc-wing>section,.scs .fc-wing>div:not(.hero){margin:0 20px 12px}
 .scs .fc-card{border:1px solid var(--stage-line);background:color-mix(in srgb,var(--stage-panel) 70%,transparent);padding:14px;box-shadow:inset 3px 0 0 color-mix(in srgb,var(--p,var(--w)) 40%,transparent)}
 .scs .fc-card.on{box-shadow:inset 3px 0 0 var(--p,var(--w))}

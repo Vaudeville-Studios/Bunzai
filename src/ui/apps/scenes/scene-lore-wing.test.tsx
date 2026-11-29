@@ -276,6 +276,17 @@ describe("adding a book", () => {
     unmount(flushSync);
   });
 
+  test("the popover's library list stays in its own place, under + New Lorebook and the search", async () => {
+    // VVS-934: the list carried the message pane's `scroll` class, so `.scs .scroll` (absolute,
+    // and `inset:0!important` in the alternate layout) laid it over the button and the search.
+    const flushSync = await mountWing();
+    await press(flushSync, byText("button", "Add Lorebook"));
+    const pop = q(".wl-pop")!;
+    expect(pop.querySelector(".wl-scroll")?.textContent).toContain("My Library");
+    expect(pop.querySelector(".scroll")).toBeNull();
+    unmount(flushSync);
+  });
+
   test("Escape cancels the naming and Cancel creates nothing", async () => {
     const flushSync = await mountWing();
     await press(flushSync, byText("button", "Add Lorebook"));

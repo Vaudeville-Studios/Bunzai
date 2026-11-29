@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "docId": "reference/entities/lorebook",
   "sourcePath": "docs/reference/entities/lorebook.md",
-  "sourceHash": "sha256:31e281ae77bf92907805686066fb028c4019a4ad13d9aa47416b79776a9c89a8",
+  "sourceHash": "sha256:07983b12b9bb88af608905344a4243332527dc4ccf8001c90c71bdb13ab7abad",
   "summary": "Lorebook entity is the field-meaning authority for CanonicalLorebook as CanonicalEntity lorebook LorebookBody, the superset for world info character book and memory formats baselined on RoleCall entry type. schema.ts owns types; this page owns meanings and producers. How to read the field tables repeats generated Field Type Producers Meaning rules from docs-fields. Composition is book settings plus flat LorebookEntry list and optional categories. Book settings covers identity globals budget and LorebookCategory folders. Entries is the large flat roughly 48-field entry with concern groups for identity triggers injection ordering recursion scan filters CharacterFilter side effects ST-lineage toggles NovelAI extensions EntryContextConfig LoreBiasPhrase LoreBiasGroup and metadata. What rides escrow, not a field lists RoleCall in-memory-only fields and wire twins. See also links architecture character character-book RoleCall NovelAI and formats matrix.",
   "topics": [
     "LorebookBody entries",
@@ -50,8 +50,8 @@
       "slug": "book-settings",
       "title": "Book settings",
       "level": 2,
-      "sourceHash": "sha256:4b057a81d46a7713fbeb93b4718eaa69805d520efc93e4bfcac97c876a4e27e5",
-      "summary": "Book settings hold identity categorization matching defaults and injection budget. name description lorebookType as open world character scenario rules utility other genre fandom and tags identify the book. enabled is RoleCall shelf and Press export filter default true deny by absence elsewhere. globalCaseSensitive globalMatchWholeWords globalScanDepth and globalRecursion are book-wide matching defaults entries inherit when null. tokenBudget budgetMode token or entry and entryBudget set the active cap. entries and categories complete the body. LorebookCategory child is id name sortOrder optional enabled folder grouping via entry categoryId.",
+      "sourceHash": "sha256:f1c202a1fa4e098eac3775601ad68893c4fcceddb5f40f3c1076804279d9bbdd",
+      "summary": "Book settings hold identity categorization matching defaults and injection budget. name description lorebookType as open world character scenario rules utility other genre fandom and tags identify the book. enabled is RoleCall shelf and Press export filter default true deny by absence elsewhere. globalCaseSensitive globalMatchWholeWords globalScanDepth and globalRecursion are book-wide matching defaults entries inherit when null. tokenBudget sets the whole-book token cap, with 0 meaning no limit; budgetMode selects token or entry budgeting and entryBudget caps the entry count. entries and categories complete the body. LorebookCategory child is id name sortOrder optional enabled folder grouping via entry categoryId.",
       "topics": [
         "global matching defaults",
         "tokenBudget budgetMode",

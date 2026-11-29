@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "docId": "reference/ui",
   "sourcePath": "docs/reference/ui.md",
-  "sourceHash": "sha256:7cb5a42fd4310c0142ecbee4e467fa7d19741b47871784fe98ba73222ce97c47",
-  "semanticSummaryHash": "sha256:dbf3787c99809448e1358a3bcaa3a5a6f48e5009382daa40eeea9b1ba26b6e05",
+  "sourceHash": "sha256:1137dde32265ae831ed79af1899327ce4fecc473387d9245177286a7d3b3203c",
+  "semanticSummaryHash": "sha256:e9c621f1f712697bbb2fdc6f92355815f3f43d0ee08a34be96b95858b8e7df02",
   "verdict": "APPROVE",
-  "reviewer": "docs-review-sonnet",
-  "notes": "Verified no unavailable-macOS wording remains in ui.md or ui.json, and the release asset list (Windows exe, Linux bare and .deb, Apple Silicon macOS, SHA256SUMS) matches release.yml and the changed sentences.",
-  "reviewedAt": "2026-11-06T22:08:09.990Z"
+  "reviewer": "codex-independent-offering_revision_review",
+  "notes": "Independently reviewed changed Scenes summary against the source reference and reviewed layout owners. The add-picker list remains below its controls in a separate scroll area; Final Cut cards retain content height in the scrolling wing. Existing source versus packaged proof limits remain explicit.",
+  "reviewedAt": "2026-11-29T22:28:31.908Z"
 }

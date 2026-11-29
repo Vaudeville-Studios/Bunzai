@@ -1,8 +1,8 @@
 {
-  "generated": "2026-11-07",
+  "generated": "2026-11-29",
   "targetChars": 90000,
   "totalPages": 143,
-  "totalSourceChars": 1750507,
+  "totalSourceChars": 1751232,
   "batches": [
     {
       "id": "batch-001",
@@ -188,7 +188,7 @@
     },
     {
       "id": "batch-002",
-      "sourceChars": 82704,
+      "sourceChars": 83058,
       "pages": [
         {
           "docId": "guide/faq",
@@ -202,8 +202,8 @@
           "docId": "guide/getting-started",
           "sourcePath": "docs/guide/getting-started.md",
           "sidecarPath": "docs/summaries/guide/getting-started.json",
-          "sectionCount": 5,
-          "sourceChars": 7023,
+          "sectionCount": 6,
+          "sourceChars": 7377,
           "status": "APPROVED"
         },
         {
@@ -538,7 +538,7 @@
     },
     {
       "id": "batch-007",
-      "sourceChars": 89980,
+      "sourceChars": 87516,
       "pages": [
         {
           "docId": "reference/entities/dice",
@@ -569,7 +569,7 @@
           "sourcePath": "docs/reference/entities/lorebook.md",
           "sidecarPath": "docs/summaries/reference/entities/lorebook.json",
           "sectionCount": 24,
-          "sourceChars": 21798,
+          "sourceChars": 21837,
           "status": "APPROVED"
         },
         {
@@ -603,7 +603,13 @@
           "sectionCount": 0,
           "sourceChars": 3879,
           "status": "APPROVED"
-        },
+        }
+      ]
+    },
+    {
+      "id": "batch-008",
+      "sourceChars": 88945,
+      "pages": [
         {
           "docId": "reference/entities/promptformat",
           "sourcePath": "docs/reference/entities/promptformat.md",
@@ -611,13 +617,7 @@
           "sectionCount": 2,
           "sourceChars": 2503,
           "status": "APPROVED"
-        }
-      ]
-    },
-    {
-      "id": "batch-008",
-      "sourceChars": 86442,
-      "pages": [
+        },
         {
           "docId": "reference/entities/quickreply",
           "sourcePath": "docs/reference/entities/quickreply.md",
@@ -1236,14 +1236,14 @@
     },
     {
       "id": "batch-018",
-      "sourceChars": 303885,
+      "sourceChars": 304217,
       "pages": [
         {
           "docId": "reference/ui",
           "sourcePath": "docs/reference/ui.md",
           "sidecarPath": "docs/summaries/reference/ui.json",
           "sectionCount": 36,
-          "sourceChars": 303885,
+          "sourceChars": 304217,
           "status": "APPROVED"
         }
       ]

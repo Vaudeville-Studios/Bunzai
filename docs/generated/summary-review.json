@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-07",
+  "generated": "2026-11-29",
   "count": 143,
   "pages": [
     {
@@ -190,9 +190,9 @@
       "docId": "guide/getting-started",
       "status": "APPROVED",
       "verdict": "APPROVE",
-      "reviewer": "root",
-      "sourceHash": "sha256:1745d2513cffb5420e76d71944c1f3ab0ae8b46b6c9d5c27acb5ab37a1d05ac7",
-      "semanticSummaryHash": "sha256:aa9920c9737fdad0397cdf410032f27e428a44a586fdd8e4cd25d4ee7a15da0c"
+      "reviewer": "codex-independent-offering_revision_review",
+      "sourceHash": "sha256:363cacca16d9a5e81b16f1302c56b7e67809737daa2c48b0ae82e32a910898c7",
+      "semanticSummaryHash": "sha256:3f605207de99c35f0537f9a9e51de5c8d8c72ca79f2238ae2a539ddb4dbaea2c"
     },
     {
       "docId": "guide/importing",
@@ -526,9 +526,9 @@
       "docId": "reference/entities/lorebook",
       "status": "APPROVED",
       "verdict": "APPROVE",
-      "reviewer": "public-luna-06",
-      "sourceHash": "sha256:31e281ae77bf92907805686066fb028c4019a4ad13d9aa47416b79776a9c89a8",
-      "semanticSummaryHash": "sha256:34feafd675a33982509dcf4cd124d72728d5e3f6847bea01398e8985888a8713"
+      "reviewer": "codex-independent-offering_revision_review",
+      "sourceHash": "sha256:07983b12b9bb88af608905344a4243332527dc4ccf8001c90c71bdb13ab7abad",
+      "semanticSummaryHash": "sha256:b58f1dd3dcae7c07efc9e719defef18302ca7c7a2faf18825a34ff93e2cedae9"
     },
     {
       "docId": "reference/entities/pack",
@@ -1134,9 +1134,9 @@
       "docId": "reference/ui",
       "status": "APPROVED",
       "verdict": "APPROVE",
-      "reviewer": "docs-review-sonnet",
-      "sourceHash": "sha256:7cb5a42fd4310c0142ecbee4e467fa7d19741b47871784fe98ba73222ce97c47",
-      "semanticSummaryHash": "sha256:dbf3787c99809448e1358a3bcaa3a5a6f48e5009382daa40eeea9b1ba26b6e05"
+      "reviewer": "codex-independent-offering_revision_review",
+      "sourceHash": "sha256:1137dde32265ae831ed79af1899327ce4fecc473387d9245177286a7d3b3203c",
+      "semanticSummaryHash": "sha256:e9c621f1f712697bbb2fdc6f92355815f3f43d0ee08a34be96b95858b8e7df02"
     },
     {
       "docId": "reference/updates",

@@ -74,7 +74,7 @@ injection budget for the whole book.
 | `globalMatchWholeWords` | `boolean` | - |  |
 | `globalScanDepth` | `number` | - |  |
 | `globalRecursion` | `boolean` | - |  |
-| `tokenBudget` | `number` | - |  |
+| `tokenBudget` | `number` | - | Whole-book token cap; 0 means no limit. |
 | `budgetMode` | `"token" \| "entry"` | - |  |
 | `entryBudget` | `number` | - |  |
 | `entries` | `LorebookEntry[]` | - |  |

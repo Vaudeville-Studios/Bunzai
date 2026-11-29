@@ -103,7 +103,7 @@ export const LORE_STYLE = `
 .scs .wl-ls input:focus{border-color:var(--wa)}
 .scs .wl-ls input::placeholder{color:var(--stage-mute)}
 .scs .wl-lh{padding:8px 12px;border-bottom:1px solid color-mix(in srgb,var(--stage-seam) 50%,transparent);font:700 .74rem var(--font-ui);letter-spacing:.18em;text-transform:uppercase;color:var(--stage-soft)}
-.scs .wl-lib .scroll{flex:1;min-height:0;overflow-y:auto;padding:4px 0}
+.scs .wl-lib .wl-scroll{flex:1;min-height:0;overflow-y:auto;padding:4px 0}
 .scs .wl-note{margin:0 12px 12px;display:flex;align-items:flex-start;gap:6px;padding:6px 10px;font-size:var(--text-meta);color:var(--g);border:1px solid var(--g-line);background:var(--g-fill)}
 .scs .wl-note.warn{color:var(--stage-warn);border-color:color-mix(in srgb,var(--stage-warn) 40%,transparent);background:color-mix(in srgb,var(--stage-warn) 10%,transparent)}
 @container (min-width:1280px){.scs .wl-list{width:200px}}

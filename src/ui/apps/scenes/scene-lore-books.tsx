@@ -112,7 +112,7 @@ export function LibraryPicker({ library, inScene, onPick }: {
   return (
     <div className="wl-lib">
       <div className="wl-ls"><label><Ic name="lucide:search" size={14} /><input value={query} placeholder="Search my library..." aria-label="Search my library" onChange={(e) => setQuery(e.target.value)} /></label></div>
-      <div className="scroll">
+      <div className="wl-scroll">
         <div className="wl-lh">My Library ({shown.length})</div>
         {library === null && <div className="wl-none"><small>Loading...</small></div>}
         {library !== null && shown.length === 0 && (

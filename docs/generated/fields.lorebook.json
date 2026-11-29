@@ -804,7 +804,7 @@
           "name": "tokenBudget",
           "optional": false,
           "type": "number",
-          "meaning": "",
+          "meaning": "Whole-book token cap; 0 means no limit.",
           "producers": []
         },
         {

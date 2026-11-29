@@ -2,27 +2,42 @@
   "schemaVersion": 1,
   "docId": "guide/getting-started",
   "sourcePath": "docs/guide/getting-started.md",
-  "sourceHash": "sha256:1745d2513cffb5420e76d71944c1f3ab0ae8b46b6c9d5c27acb5ab37a1d05ac7",
-  "summary": "Get started with the source checkout that is available today, choose a theme preset or skip the first-run choices, learn the Studio rooms, and bring a file into the Library. Bunzai does not currently have a published release, so this walkthrough points to the pinned Bun version and recursive submodule setup. The wizard can be revisited through Settings only for the choices the Studio retains; it does not limit what you can create. The Library receipt lets you choose which parsed pieces to keep before import writes them. Its separate Start fresh door creates a blank character. A provider is only needed when you submit a scene turn, not for local import, editing, or conversion.",
+  "sourceHash": "sha256:363cacca16d9a5e81b16f1302c56b7e67809737daa2c48b0ae82e32a910898c7",
+  "summary": "Install the published Bunzai app, complete or skip the first-run wizard, learn the Studio rooms, and import supported files through a receipt before writing them. Bunzai is a local app with its own library, separate from the hosted RoleCall service; no RoleCall account or subscription is required and the libraries do not automatically sync. Downloaded app users do not need Bun or Git. The wizard asks about theme, piece kinds, publish targets and accent. Skip all uses defaults; retained choices remain editable in Settings. The Dock gathers Workbench for editing, Library for browsing and imports, and Press for staged exports. Import reads files first, lets users uncheck readable pieces, and writes only checked items; Not now cancels without importing. The empty Library also offers Start fresh to create a blank character. Pieces stay encrypted in the studio folder and remote access is opt-in. Local import, editing and conversion need no model connection; AI scene replies use a separately configured provider or local model with any provider charges separate.",
   "topics": [
-    "source installation",
-    "one-time first-run wizard",
+    "published app installation",
+    "Bunzai and RoleCall",
+    "first-run wizard",
     "Dock rooms",
-    "Library import receipt",
-    "encrypted studio folder"
+    "Library import receipt"
   ],
   "sections": [
+    {
+      "slug": "bunzai-and-rolecall",
+      "title": "Bunzai and RoleCall",
+      "level": 2,
+      "sourceHash": "sha256:3b974c1b1853beefc2913eaa4aab5e8c2058f7f6fe0272cdd202c874151a9d65",
+      "summary": "Bunzai is a local app for characters, lorebooks, presets, conversion and AI scenes. Its library stays on the computer and does not automatically sync with the separate hosted RoleCall app. Installing it needs no RoleCall account or subscription. Supported files can move between the apps through import and export. Local editing needs no model connection; AI replies require a provider or local model, with any provider charges separate.",
+      "topics": [
+        "local library",
+        "separate hosted RoleCall",
+        "import and export",
+        "provider costs"
+      ],
+      "children": [],
+      "shortSource": true
+    },
     {
       "slug": "the-short-version",
       "title": "The short version",
       "level": 2,
-      "sourceHash": "sha256:6391fff36d23b42093db235282eefd700809713b72836a37ebdb26388e8561be",
-      "summary": "There is no published Bunzai release yet. The available path is a source checkout using Bun 1.4.2: clone with recursive submodules, install the lockfile dependencies, and run the local Studio with bun run dev. The server prints its loopback address, normally 127.0.0.1:8321. A new studio opens the first-run wizard and then the Library, where you can import a supported file or create a blank character. See the illustrated installation guide for platform-specific Bun instructions, backups, updates, and troubleshooting.",
+      "sourceHash": "sha256:51f18ec3224b77ea367b8f464e86dad70873c6b877160314c0e9bee687877d89",
+      "summary": "Download the app for your system from the Bunzai download page. Windows users open Bunzai.exe rather than a source archive and need no Bun or Git. The installation guide covers platforms, optional source setup, backups and troubleshooting. Pieces live encrypted in library.db in the studio folder, normally Documents/Bunzai Studio; remote access is opt-in. Complete or skip the first-run wizard, then use the Library import door and receipt to select what is saved. Configure a provider only for AI scene replies.",
       "topics": [
-        "no public release",
-        "Bun 1.4.2",
-        "recursive clone",
-        "bun run dev"
+        "published download",
+        "Bunzai.exe",
+        "encrypted studio",
+        "import receipt"
       ],
       "children": [],
       "shortSource": true
@@ -31,7 +46,7 @@
       "slug": "the-first-run-wizard",
       "title": "The first-run wizard",
       "level": 2,
-      "sourceHash": "sha256:82ac3bb08266209cf596524088ddaffa9691ecefacb0b69145ecb306b283a918",
+      "sourceHash": "sha256:e1288ad1e3a0c1323849ab1f4d6bde45cc86f3c3c40b345baf85e93273febd4c",
       "summary": "The first-run wizard appears when a studio has no completed setup. It asks which theme preset to use, which kinds of pieces you want to make, where you expect to publish, and which accent color to use. RoleCall is the default theme, with Theater, Paper, and GirliePop also available. The first selected kind controls the initial Library deck; Characters is the fallback. Publish targets come from the formats Bunzai knows, and Not sure keeps the defaults ready. Skip all fills remaining defaults and proceeds to the closing screen. Retained setup choices can be changed later in Settings.",
       "topics": [
         "first launch",
@@ -72,11 +87,12 @@
       "slug": "tips",
       "title": "Tips",
       "level": 2,
-      "sourceHash": "sha256:dcb1b3bbf1b33c0865ab9d205a79bafd8688ec24c37e6f5c2518a60ae0a552a8",
-      "summary": "No release is published yet, so use the pinned source installation. Skip all fills the wizard defaults; retained choices remain editable. The first selected kind sets the initial Library deck. If an import receipt says a file could not be read, it may be unsupported, malformed, or damaged. The formats command lists available adapters, and the CLI UI command accepts a custom studio folder.",
+      "sourceHash": "sha256:71c879e9588815ca29fff7a8f0b41db93ef66b5e8ef972dfc4c5d11d0f9dc9a1",
+      "summary": "Published downloads are on GitHub Releases; only source contributors need the pinned Bun version. Skipping the wizard fills defaults and retained choices remain editable. The first selected kind sets the initial Library deck. An unreadable file may be unsupported, malformed or damaged; the formats command lists adapters. The CLI UI command supports a custom studio folder.",
       "topics": [
-        "source checkout",
-        "skip wizard",
+        "published releases",
+        "source contributor tools",
+        "wizard defaults",
         "custom studio folder"
       ],
       "children": [],

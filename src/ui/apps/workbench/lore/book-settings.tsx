@@ -74,7 +74,10 @@ export function LoreBookSettings({ body, styles, onBook }: BookSettingsProps): J
           className={styles.input}
           type="number"
           min={0}
-          value={body.tokenBudget}
+          // 0 is "no limit" to the engine (core/lore/engine/budget.ts); imported books without a budget
+          // carry it, and a bare 0 read as a broken, empty budget (VVS-942).
+          placeholder="No limit"
+          value={body.tokenBudget > 0 ? body.tokenBudget : ""}
           onChange={(ev) => onBook({ tokenBudget: Number(ev.target.value) || 0 })}
         />
       </label>

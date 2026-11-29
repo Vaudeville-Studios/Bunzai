@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "docId": "guide/getting-started",
   "sourcePath": "docs/guide/getting-started.md",
-  "sourceHash": "sha256:1745d2513cffb5420e76d71944c1f3ab0ae8b46b6c9d5c27acb5ab37a1d05ac7",
-  "semanticSummaryHash": "sha256:aa9920c9737fdad0397cdf410032f27e428a44a586fdd8e4cd25d4ee7a15da0c",
+  "sourceHash": "sha256:363cacca16d9a5e81b16f1302c56b7e67809737daa2c48b0ae82e32a910898c7",
+  "semanticSummaryHash": "sha256:3f605207de99c35f0537f9a9e51de5c8d8c72ca79f2238ae2a539ddb4dbaea2c",
   "verdict": "APPROVE",
-  "reviewer": "root",
-  "notes": "Independent review confirms the source checkout instructions use Bun 1.4.2 and the current setup flow remains accurate.",
-  "reviewedAt": "2026-11-01T10:14:16.388Z"
+  "reviewer": "codex-independent-offering_revision_review",
+  "notes": "Independently reviewed updated page and section summaries against current guide, canonical installation instructions and actual GitHub release metadata. Published-app setup and source-tool distinction, separate RoleCall library, wizard, receipt and provider requirements are accurately summarized.",
+  "reviewedAt": "2026-11-29T22:28:31.373Z"
 }

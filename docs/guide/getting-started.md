@@ -11,25 +11,25 @@ related: [guide/converting, guide/importing, reference/ui]
 
 Getting started is four things: install Bunzai, run the first-run wizard once, learn the rooms the Dock shows you, and bring your first file into the Library. The wizard does not restrict what you can make or publish. Settings keeps the choices that matter after setup: theme, first Library deck, publish targets, and accent.
 
+## Bunzai and RoleCall
+
+Bunzai is a local app for making characters, organizing lorebooks and presets, converting supported
+files, and playing AI scenes. Your library lives on your computer. RoleCall is a separate hosted
+roleplay app; installing Bunzai does not require a RoleCall account or subscription and does not sync
+your RoleCall library. You can move supported files between them through import and export.
+
+Importing and editing need no model connection. For AI replies, connect your own provider or a local
+model; any provider charges are separate from Bunzai.
+
 ## The short version
 
-1. **Install Bunzai.** There is no published release yet. To use the currently available source checkout,
-   install Bun 1.4.2 and use:
-   ```bash
-   git clone --recurse-submodules https://github.com/Vaudeville-Studios/Bunzai.git
-   cd Bunzai
-   bun install --frozen-lockfile
-   ```
-   See the [illustrated installation guide](installation.md) for platform choices, first launch,
-   library backups, updates, and troubleshooting.
-2. **Open the studio.** From the available source checkout, run:
-   ```bash
-   bun run dev
-   ```
-   This starts the primary loopback server and prints its address, `127.0.0.1:8321` by default. Open
-   that in your browser. Optional remote listeners remain off until you enable Remote access. Your
-   pieces live encrypted in `library.db` in a studio folder at `Documents/Bunzai Studio` unless you
-   point it elsewhere: `bun run bunzai ui 8321 path/to/studio`.
+1. **Download Bunzai.** Choose your system on the [download page](https://vaudeville-studios.github.io/Bunzai/download.html).
+   Windows users want `Bunzai.exe`, not GitHub's source-code archives. You do not need Bun or Git for
+   the downloaded app. The [illustrated installation guide](installation.md) covers all platforms,
+   the optional source setup, backups, updates, and troubleshooting.
+2. **Open the app.** On Windows, double-click `Bunzai.exe`. Follow the installation guide for Linux
+   or macOS. Your pieces live encrypted in `library.db` inside your studio folder, normally
+   `Documents/Bunzai Studio`. Remote access stays off until you enable it in Settings.
 3. **Answer the wizard, or don't.** The very first run only, it asks four questions. Skip all fills in the defaults and drops you straight into the studio. Theme, first deck, publish targets, and accent can change later in Settings.
 4. **Land on the Library's two doors.** A brand-new studio opens here exactly once. Drag a file onto the primary door, or click it to browse for one.
 5. **Check the receipt, then click Import.** Uncheck anything you do not want kept. Import only writes the pieces still checked.
@@ -40,7 +40,7 @@ To generate a scene reply, add a provider connection and select a model in Setti
 
 ## The first-run wizard
 
-The wizard only appears once, the first time `bun run dev` finds no completed setup in your studio's settings. Once you finish it, or skip it, it never comes back on its own. It asks four questions, in this order:
+The wizard only appears once, when Bunzai finds no completed setup in your studio's settings. Once you finish it, or skip it, it never comes back on its own. It asks four questions, in this order:
 
 1. **Choose your theme.** RoleCall is the default; Theater, Paper, and GirliePop are also available.
 2. **What do you want to make?** Pick one or more of Characters, Lorebooks, Personas, Packs,
@@ -83,8 +83,8 @@ opens it in the Workbench. Use the import door when you already have a supported
 
 ## Tips
 
-- When a release is published, its platform assets will appear on [GitHub Releases](https://github.com/Vaudeville-Studios/Bunzai/releases). Until then, the source checkout is the available local installation path.
-- Bun 1.4.2 is the version pinned by this checkout.
+- Published downloads are also on [GitHub Releases](https://github.com/Vaudeville-Studios/Bunzai/releases). The installation guide explains the available files and platform limitations.
+- Source contributors need the Bun version pinned by the checkout; downloaded app users do not.
 - The wizard's Skip all is not a lesser path. It fills the defaults; the retained setup choices remain editable in Settings.
 - The first kind selected under "What do you want to make?" chooses the initial Library deck. After that, the Library remembers the deck you last opened.
 - A lorebook that arrives attached to a character comes in as one bundle under one receipt row; that row's entry count is the lorebook's.

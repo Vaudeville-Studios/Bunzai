@@ -79,6 +79,8 @@ const ALLOWED: Record<string, { lines: number; reason: string }> = {
   "src/ui/apps/workbench/script-sheet-bench.tsx": { lines: 1, reason: "Open as preset: the one step from a Script Sheet to a new preset" },
   "src/ui/apps/workbench/use-character-pack-catalog.ts": { lines: 1, reason: "the sprite copy dialog's two sources: a character's pictures or a pack's" },
   "src/ui/server-chats.ts": { lines: 1, reason: CAST },
+  "src/ui/server-assets.ts": { lines: 1, reason: CAST },
+  "src/pocket/asset-routes.ts": { lines: 1, reason: CAST },
 };
 
 describe("no hand-written kind lists", () => {

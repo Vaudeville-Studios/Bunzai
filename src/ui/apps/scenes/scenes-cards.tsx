@@ -53,14 +53,14 @@ export function SceneCard({ ctx, s, picked, onClick, posinset, setsize, focusKey
   const tone = accentVars(s.accent ?? "var(--accent)") as CSSProperties;
   const pick = useSurfaceVariant("scenes.list");
   const Row = compact && pick in ROWS ? ROWS[pick as RowStyle] : null;
-  const rowProps: SceneRowProps | null = Row ? { s, index: posinset, art: <SceneArt ctx={ctx} chatId={s.id} characterId={s.cast.character.id} snapshotVersion={s.snapshotVersion} hasArt={s.hasPortrait} name={s.characterName} />,
+  const rowProps: SceneRowProps | null = Row ? { s, index: posinset, art: <SceneArt ctx={ctx} chatId={s.id} pieceId={s.cast.character.id} snapshotVersion={s.snapshotVersion} hasArt={s.hasPortrait} name={s.characterName} />,
     ago: { short: sinceShort(s.updatedAt, Date.now()), long: since(s.updatedAt, Date.now()) },
     takes: { ...takePips(s.takeCount), on: s.activeTake.original ? 0 : takePips(s.takeCount).pips - 1, label: `${s.takeCount} ${s.takeCount === 1 ? "take" : "takes"}` } } : null;
   return (
     <div className="scene-entry" data-part="scenes.card" data-pick={focusKey} ref={menuRef} style={tone}>
     <Card kind="art" data-part="scenes.card.open" aria-posinset={posinset} aria-setsize={setsize} data-hastakes={s.takeCount > 1 || compact ? "" : undefined} selected={picked === true} onClick={onClick}>
       {Row && rowProps ? <Row {...rowProps} /> : <div className="art">
-        <SceneArt ctx={ctx} chatId={s.id} characterId={s.cast.character.id} snapshotVersion={s.snapshotVersion} hasArt={s.hasPortrait} name={s.characterName} />
+        <SceneArt ctx={ctx} chatId={s.id} pieceId={s.cast.character.id} snapshotVersion={s.snapshotVersion} hasArt={s.hasPortrait} name={s.characterName} />
         <div className="cont"><span>Continue &rarr;</span></div>
         <div className="ov">
           <div className="who">{s.characterName}</div>

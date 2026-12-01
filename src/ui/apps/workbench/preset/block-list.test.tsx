@@ -51,6 +51,29 @@ async function mount(el: JSX.Element): Promise<{ host: HTMLElement; root: Root }
   return { host, root };
 }
 
+test("an unchanged prompt selection does not pull the list back after a parent update", async () => {
+  const { BlockList } = await import("./block-list");
+  const scrolls: unknown[] = [];
+  const prototype = dom.window.HTMLElement.prototype;
+  const prior = Object.getOwnPropertyDescriptor(prototype, "scrollTo");
+  Object.defineProperty(prototype, "scrollTo", { configurable: true, value: (options: unknown) => scrolls.push(options) });
+  const draw = () => <BlockList blocks={[block("a"), block("b")]} collapsedGroups={new Set()} onToggleGroup={() => {}}
+    totalBlocks={2} tab="all" query="" onClearQuery={() => {}} onShowAll={() => {}}
+    selectedId="a" selectedChecks={new Set()} expandedIds={new Set()}
+    onSelectRow={() => {}} onToggleCheck={() => {}} onToggleExpand={() => {}} onToggle={() => {}}
+    onDelete={() => {}} onPatch={() => {}} onReorder={() => {}} onAdd={() => {}} />;
+  const { host, root } = await mount(draw());
+  try {
+    const before = scrolls.length;
+    expect(before).toBeGreaterThan(0);
+    await act(async () => root.render(draw()));
+    expect(scrolls.length).toBe(before);
+  } finally {
+    await act(async () => root.unmount()); host.remove();
+    if (prior) Object.defineProperty(prototype, "scrollTo", prior); else Reflect.deleteProperty(prototype, "scrollTo");
+  }
+});
+
 describe("BlockList: category/tree grouping", () => {
   test("a nested category renders its header before its children, indented by depth", async () => {
     const { BlockList } = await import("./block-list");

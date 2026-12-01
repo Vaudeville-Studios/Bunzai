@@ -1,7 +1,8 @@
 /** Opaque ChatStore snapshot parts, encoded with the piece blob owner without canonical parsing. */
 import { hashHex, isSha256Hex } from "../../core/sha256";
+import { ASSET_MAX_BYTES } from "../../core/media/limits";
 import { isRecord as plain } from "../../core/guards";
-import { portraitBytes } from "../../studio/portrait";
+import { portraitBytes, portraitBytesFromCandidate, portraitReference } from "../../studio/portrait";
 import { decodeBlobs, decodeLightTextBlobs, encodeBlobs, lightBlobRefs, sentinelBlobRefs } from "../../entities/piece-parts-blob";
 import type { PartBlob, PartText } from "../contracts/content-store";
 import type { CastSnapshot, CastSnapshotCodec, JsonObject } from "../contracts/chat-store";
@@ -56,7 +57,49 @@ function decodePart(part: PartText): unknown {
   return decodeBlobs(value, blobs);
 }
 
+function validateMemberParts(member: Member, byName: ReadonlyMap<string, Pick<PartText, "text">>): void {
+  const supplemental = [`${member}/original`, `${member}/media`];
+  if (!byName.has(member) && supplemental.some((name) => byName.has(name))) throw new Error(`cast snapshot has an orphan ${member} part`);
+  const skeleton = byName.get(member);
+  if (!skeleton) return;
+  const shape = JSON.parse(skeleton.text) as unknown;
+  if (!plain(shape)) throw new Error(`cast snapshot ${member} part is not an object`);
+  const originalPart = byName.has(`${member}/original`);
+  if (Object.hasOwn(shape, "original") !== originalPart || (originalPart && shape["original"] !== null)) throw new Error(`cast snapshot ${member} original part topology is corrupt`);
+  const body = shape["body"];
+  const mediaPart = byName.has(`${member}/media`);
+  const mediaSlot = plain(body) && Object.hasOwn(body, "media");
+  if (mediaSlot !== mediaPart || (mediaPart && (!plain(body) || body["media"] !== null))) throw new Error(`cast snapshot ${member} media part topology is corrupt`);
+}
+
 export const castSnapshotCodec: CastSnapshotCodec = {
+  personaPortraitParts: ["persona", "persona/media", "persona/original"],
+  portraitPartBytes: 256 * 1024,
+  portraitContentBytes: ASSET_MAX_BYTES,
+  portraitBlobKeys(part) {
+    if (Buffer.byteLength(part.text, "utf8") > castSnapshotCodec.portraitPartBytes) throw new Error("portrait metadata exceeds its read limit");
+    return sentinelBlobRefs(JSON.parse(part.text));
+  },
+  personaPortrait(parts) {
+    const byName = new Map(parts.map((part) => [part.name, part]));
+    if (byName.size !== parts.length || parts.some((part) => !castSnapshotCodec.personaPortraitParts.includes(part.name))) throw new Error("invalid persona portrait parts");
+    validateMemberParts("persona", byName);
+    const read = (name: string): unknown => {
+      const part = byName.get(name);
+      if (!part) return undefined;
+      castSnapshotCodec.portraitBlobKeys(part);
+      return JSON.parse(part.text);
+    };
+    const skeleton = read("persona");
+    if (!plain(skeleton)) return { ref: null };
+    const original = read("persona/original");
+    if (original !== undefined && original !== null && !plain(original)) throw new Error("invalid persona portrait original");
+    const candidate = { kind: "persona", id: typeof skeleton["id"] === "string" ? skeleton["id"] : "", body: { media: read("persona/media") }, ...(plain(original) ? { original } : {}) };
+    const ref = portraitReference(candidate);
+    if (!ref || "sha" in ref) return { ref };
+    const art = portraitBytesFromCandidate(candidate);
+    return art ? { ref: null, content: { bytes: art.bytes, sha: hashHex(art.bytes), mime: art.mime } } : { ref: null };
+  },
   prepare(snapshot) {
     const parts: PartText[] = members.flatMap((member) => {
       const value = snapshot[member];
@@ -92,20 +135,7 @@ export const castSnapshotCodec: CastSnapshotCodec = {
       }
       byName.set(part.name, part);
     }
-    for (const member of members) {
-      const supplemental = [`${member}/original`, `${member}/media`];
-      if (!byName.has(member) && supplemental.some((name) => byName.has(name))) throw new Error(`cast snapshot has an orphan ${member} part`);
-      const skeleton = byName.get(member);
-      if (!skeleton) continue;
-      const shape = JSON.parse(skeleton.text) as unknown;
-      if (!plain(shape)) throw new Error(`cast snapshot ${member} part is not an object`);
-      const originalPart = byName.has(`${member}/original`);
-      if (Object.hasOwn(shape, "original") !== originalPart || (originalPart && shape["original"] !== null)) throw new Error(`cast snapshot ${member} original part topology is corrupt`);
-      const body = shape["body"];
-      const mediaPart = byName.has(`${member}/media`);
-      const mediaSlot = plain(body) && Object.hasOwn(body, "media");
-      if (mediaSlot !== mediaPart || (mediaPart && (!plain(body) || body["media"] !== null))) throw new Error(`cast snapshot ${member} media part topology is corrupt`);
-    }
+    for (const member of members) validateMemberParts(member, byName);
     if (byName.has("art/character") && !byName.has("character")) throw new Error("cast snapshot has an orphan character portrait");
     const read = (member: Member): JsonObject | undefined => {
       const part = byName.get(member);

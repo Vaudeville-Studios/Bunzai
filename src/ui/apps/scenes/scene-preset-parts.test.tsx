@@ -110,3 +110,19 @@ describe("PromptList virtualized (B20)", () => {
     unmount();
   });
 });
+
+test("the scene preset sampler can select a million-token context window", async () => {
+  const { SamplerBar } = await import("./scene-preset-parts");
+  const panel = document.createElement("div"); document.body.append(panel);
+  const renderer = createRoot(panel);
+  const changes: unknown[] = [];
+  try {
+    await act(async () => renderer.render(<SamplerBar preset={{}} own={{}} booth onSet={(key, value) => changes.push([key, value])} />));
+    const range = panel.querySelector<HTMLInputElement>('input[type="range"][aria-label="Max Context"]')!;
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(dom.window.HTMLInputElement.prototype, "value")!.set!.call(range, "1048576");
+      range.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+    });
+    expect(changes.at(-1)).toEqual(["maxContext", 1_048_576]);
+  } finally { await act(async () => renderer.unmount()); panel.remove(); }
+});

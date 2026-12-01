@@ -76,6 +76,7 @@ export const SCENE_STYLE = `
 .scs .editrow{margin-top:8px;display:flex;justify-content:flex-end;gap:8px}
 .scs .editrow .save{background:var(--accent);border-color:var(--accent);color:var(--stage-ink)}
 .scs .acts{position:absolute;right:6px;bottom:6px;z-index:20;display:flex;gap:4px;padding:4px;border-radius:0;background:color-mix(in srgb,var(--stage-black) 55%,transparent);border:1px solid color-mix(in srgb,var(--stage-card) 8%,transparent);backdrop-filter:blur(4px);opacity:0;transition:opacity .3s}
+.scs .msg .acts{position:static;flex-wrap:wrap;width:fit-content;max-width:100%;margin:8px 0 0 auto}
 .scs .msg:hover .acts,.scs .acts:focus-within{opacity:1}
 .scs .msg.hid .por,.scs .msg.hid .bub{opacity:.5}.scs .hidtag{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font-size:var(--text-meta);color:var(--stage-warn)}
 .scs .dockbar{position:absolute;left:0;right:0;bottom:0;z-index:40;padding:12px 48px;pointer-events:none}

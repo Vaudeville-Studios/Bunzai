@@ -68,6 +68,11 @@ export interface CastSnapshotCodec {
   lightBlobKeys(part: Pick<PartText, "name" | "text">): { expected: readonly string[]; selected: readonly string[] };
   portrait(snapshot: CastSnapshot): PartText | null;
   portraitReference(part: Pick<PartText, "name" | "text" | "blobs"> | null, metadataOnly?: boolean): FrozenPortraitRef | null;
+  readonly personaPortraitParts: readonly string[];
+  readonly portraitPartBytes: number;
+  readonly portraitContentBytes: number;
+  portraitBlobKeys(part: Pick<PartText, "name" | "text">): readonly string[];
+  personaPortrait(parts: readonly Pick<PartText, "name" | "text">[]): Pick<CastPortraitReference, "ref" | "content">;
 }
 
 export interface FrozenPortraitRef { sha: string; mime: string }
@@ -75,6 +80,8 @@ export interface LightCastSnapshot { snapshot: CastSnapshot; snapshotVersion: nu
 export interface CastPortraitReference {
   snapshotVersion: number;
   ref: FrozenPortraitRef | null;
+  /** Selected inline or memory-owned art; transient bounded read output, never persisted. */
+  content?: { bytes: Uint8Array; sha: string; mime: string };
   /** Migration 22 intentionally dropped old development snapshot cells; callers show the live card. */
   liveCardFallback: boolean;
 }
@@ -237,7 +244,7 @@ export interface ChatStore extends ChatStoreSummaries, ChatStoreDirector, ChatSt
   /** The frozen cast and the row version captured with its part range. */
   castSnapshotVersioned(chatId: string): Promise<LightCastSnapshot | null>;
   lightCastSnapshot(chatId: string): Promise<LightCastSnapshot | null>;
-  castPortraitRef(chatId: string): Promise<CastPortraitReference | null>;
+  castPortraitRef(chatId: string, member?: keyof Cast): Promise<CastPortraitReference | null>;
   /**
    * `chats` are the rows that decrypted and parsed cleanly; `quarantined` names any row that did
    * not (a DamagedDataError or a JSON parse failure), by id, so one damaged row never hides the

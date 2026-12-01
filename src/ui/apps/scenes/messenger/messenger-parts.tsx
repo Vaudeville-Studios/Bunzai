@@ -14,5 +14,5 @@ export function Avatar({ name, art }: { name: string; art?: ReactNode }): JSX.El
 }
 
 export function SceneAvatar({ ctx, scene }: { ctx: AppContext; scene: Pick<SceneSummary, "id" | "snapshotVersion" | "hasPortrait" | "cast"> & { characterName: string } }): JSX.Element {
-  return <Avatar name={scene.characterName} {...(scene.hasPortrait ? { art: <SceneArt ctx={ctx} chatId={scene.id} characterId={scene.cast.character.id} snapshotVersion={scene.snapshotVersion} hasArt name={scene.characterName} /> } : {})} />;
+  return <Avatar name={scene.characterName} {...(scene.hasPortrait ? { art: <SceneArt ctx={ctx} chatId={scene.id} pieceId={scene.cast.character.id} snapshotVersion={scene.snapshotVersion} hasArt name={scene.characterName} /> } : {})} />;
 }

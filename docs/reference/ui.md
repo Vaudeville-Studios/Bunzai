@@ -750,6 +750,21 @@ Import (drop anywhere, the rail's Add button, plain-words receipts) lives here. 
 
 ## Scenes (the library's chats)
 
+Message font, size and line-height choices override the default chrome and Messenger typography for
+both speakers. Message action controls occupy a wrapping row below the prose, so showing the controls
+does not cover the message text. HTML comments, including multiline and unfinished streamed comments,
+remain hidden outside code; custom wrapper tags pass through the existing sanitizer rather than
+appearing as escaped tag syntax.
+
+User bubbles show the active persona's frozen scene portrait when the message's persona ID matches.
+An explicit no-persona stamp or a different persona keeps its initial, even if display names match.
+Older unstamped messages retain their name-based fallback. Persona art reuses the authenticated,
+leased portrait route and selected snapshot parts. Each portrait metadata part is bounded at 256 KiB;
+missing, rejected or unavailable art falls back to an initial. Character portrait behavior is retained.
+
+The scene preset context control accepts budgets up to two million tokens. The selected model's
+actual window still bounds the request when sending; the control does not enlarge a model's window.
+
 Dramaturg HTTP refusals read at most 64 KiB through the shared byte pump. Oversized or failed bodies preserve the HTTP status and use a bounded fallback message; oversized reads cancel the source.
 
 Dramaturg polling for a conversation running in another window pauses while this browser tab is hidden and resumes when visible, through the shared visible-interval owner.
@@ -1239,6 +1254,10 @@ Below a 1024px scene container the wing rails become one row of wing buttons und
 rule spliced into the core style and the column-rail variants), so every wing stays reachable on a narrow screen.
 
 ## The Workbench room (home by default - the IDE)
+
+An empty editable markup field starts in Source and stays there as its first text is entered.
+Rendered preview remains an explicit toggle. Selecting a preset prompt reveals it once; an unchanged
+selection does not repeatedly pull the list back during scrolling or unrelated parent updates.
 Pieces are sent from the Library and open as tabs. The Workbench mounts a writable editor for every
 canonical kind that has one: character, lorebook, persona, preset, Script Sheet, regex set, sprite pack, quick-reply set,
 HTML document, tracker, tool, dice and formula (prompt formats open read-only). The shell owns tabs,

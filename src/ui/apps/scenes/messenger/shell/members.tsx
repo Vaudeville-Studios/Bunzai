@@ -72,7 +72,7 @@ export function Members({ ctx, scene, name, canOpen, drawer = false, onOpen, onC
       <div className="msn-mem-b">
         {scene.hasPortrait && (
           <div className="msn-portrait" data-part="scene.messenger.members.portrait">
-            <ZoomArt ctx={ctx} chatId={scene.chat.id} characterId={scene.chat.cast.character.id} snapshotVersion={scene.chat.snapshotVersion} hasArt name={name} />
+            <ZoomArt ctx={ctx} chatId={scene.chat.id} pieceId={scene.chat.cast.character.id} snapshotVersion={scene.chat.snapshotVersion} hasArt name={name} />
           </div>
         )}
         <Group title="Characters" rows={[roster.main]} canOpen={canOpen} onOpen={onOpen} sub="Character" />

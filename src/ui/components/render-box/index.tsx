@@ -1,8 +1,8 @@
 /**
  * RenderBox - one reusable content box with a per-box "render" toggle. It shows a field's value either
  * RENDERED (markdown/html run through marked + DOMPurify, safe for innerHTML) or as SOURCE (the raw
- * editable surface, or the raw text for a read-only field). Default is rendered, which is what the
- * editor wants: you see how the content actually reads, one click flips to editing the source.
+ * editable surface, or the raw text for a read-only field). Populated fields default to rendered;
+ * blank editable fields start in Source and keep that choice as the first text arrives.
  *
  * Reusable by construction - it takes the value and its declared format, never a field id, so nothing
  * about which field this is leaks into the component. Security lives entirely in render-markup; this
@@ -98,7 +98,7 @@ export function RenderBox({
   displayOnly = false,
   onLinkClick,
 }: RenderBoxProps): JSX.Element {
-  const [rendered, setRendered] = useState(defaultRendered);
+  const [rendered, setRendered] = useState(defaultRendered && (children == null || value.trim() !== ""));
   const html = useMemo(() => renderMarkup(value, format), [value, format]);
 
   // plain fields carry no markup, but a URL in one (creator, source) is linkified and still gated;

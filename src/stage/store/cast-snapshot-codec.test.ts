@@ -28,6 +28,22 @@ test("snapshot codec rejects orphan supplemental parts, missing portrait metadat
   expect(() => castSnapshotCodec.assemble(parts.map((part) => part === art ? { ...part, blobs: [] } : part))).toThrow("portrait blob reference is corrupt");
 });
 
+test("persona portraits select original carrier art before body art and reject incomplete part topology", () => {
+  const source = { character: { id: "plain" }, persona: { id: "chi", original: { png: { sourceMedia: { b64: "AQID", mime: "image/png" } } }, body: { media: { portrait: { ref: "data:image/png;base64,BAUG", mime: "image/png" } } } } } as unknown as CastSnapshot;
+  const selected = castSnapshotCodec.prepare(source).filter((part) => castSnapshotCodec.personaPortraitParts.includes(part.name));
+  expect(castSnapshotCodec.personaPortrait(selected).content?.bytes).toEqual(new Uint8Array([1, 2, 3]));
+  expect(() => castSnapshotCodec.personaPortrait(selected.filter((part) => part.name !== "persona/original"))).toThrow("original part topology is corrupt");
+  expect(() => castSnapshotCodec.personaPortrait(selected.filter((part) => part.name !== "persona/media"))).toThrow("media part topology is corrupt");
+  expect(() => castSnapshotCodec.personaPortrait(selected.filter((part) => part.name !== "persona"))).toThrow("orphan persona part");
+  expect(() => castSnapshotCodec.personaPortrait([...selected, selected[0]!])).toThrow("invalid persona portrait parts");
+});
+
+test("portrait part metadata accepts its exact bound and refuses one extra byte", () => {
+  const text = JSON.stringify("x".repeat(castSnapshotCodec.portraitPartBytes - 2));
+  expect(castSnapshotCodec.portraitBlobKeys({ name: "persona", text })).toEqual([]);
+  expect(() => castSnapshotCodec.portraitBlobKeys({ name: "persona", text: text + " " })).toThrow("portrait metadata exceeds its read limit");
+});
+
 test("light snapshots preserve authored prose, base64 and data URIs but omit declared media", () => {
   const prose = "ordinary authored prose ".repeat(900);
   const base64 = "A".repeat(18_000);

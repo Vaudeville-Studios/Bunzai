@@ -3163,7 +3163,7 @@ Tests are left out. For what a project word means, see [the glossary](../referen
 - `use-cast-editor.ts`: One editing session of the scene's character or persona inside the Cast wing.
 - `use-cast-piece.ts`: Reads the Library piece a Cast wing tab edits (the scene's character or persona), with its revision and listing summary.
 - `use-character-defaults.ts`: The one reader and writer of a character's new-scene defaults for both homes (the Messenger character settings page and the Full Chat Cast Character tab): the user pref `scenes.characterDefaults`, read and written onl...
-- `use-user-art.tsx`: One avatar element per initial for the person's own bubbles, so a finished bubble keeps its art identity while the page re-renders.
+- `use-user-art.tsx`: Stable user avatars follow the message's persona stamp and the scene's frozen cast identity.
 
 ## src/ui/apps/scenes/compendium/
 

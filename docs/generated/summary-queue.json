@@ -1,8 +1,8 @@
 {
-  "generated": "2026-11-29",
+  "generated": "2026-12-01",
   "targetChars": 90000,
   "totalPages": 143,
-  "totalSourceChars": 1751232,
+  "totalSourceChars": 1752658,
   "batches": [
     {
       "id": "batch-001",
@@ -1236,14 +1236,14 @@
     },
     {
       "id": "batch-018",
-      "sourceChars": 304217,
+      "sourceChars": 305643,
       "pages": [
         {
           "docId": "reference/ui",
           "sourcePath": "docs/reference/ui.md",
           "sidecarPath": "docs/summaries/reference/ui.json",
           "sectionCount": 36,
-          "sourceChars": 304217,
+          "sourceChars": 305643,
           "status": "APPROVED"
         }
       ]

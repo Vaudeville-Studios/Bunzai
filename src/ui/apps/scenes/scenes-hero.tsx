@@ -68,7 +68,7 @@ export function SceneHero({ ctx, scene, picked, onOpen }: { ctx: AppContext; sce
   return (
     <div className="stagerow" data-part="scenes.hero" style={tone}>
       <Card kind="art" data-part="scenes.hero.open" selected={picked} aria-pressed={picked} onClick={onOpen}>
-        <div className="art"><SceneArt ctx={ctx} chatId={scene.id} characterId={scene.cast.character.id} snapshotVersion={scene.snapshotVersion} hasArt={scene.hasPortrait} name={scene.characterName} /></div>
+        <div className="art"><SceneArt ctx={ctx} chatId={scene.id} pieceId={scene.cast.character.id} snapshotVersion={scene.snapshotVersion} hasArt={scene.hasPortrait} name={scene.characterName} /></div>
         <span className="badge"><span className="dot" />Live</span>
         <div className="hero-ov">
           <span className="s-act"><b>Continue your story</b></span>

@@ -172,6 +172,8 @@ export async function handleFrozenPortraitRoute(request: Request, url: URL, chat
   if (!metadata && url.pathname !== "/api/chats/portrait") return null;
   if (request.method !== "GET" && request.method !== "HEAD") return err("portrait method is not supported", 405);
   const id = url.searchParams.get("id") ?? "";
+  const member = url.searchParams.get("kind") ?? "character";
+  if (url.searchParams.getAll("kind").length > 1 || (member !== "character" && member !== "persona")) return err("invalid cast portrait kind", 400);
   const expected = url.searchParams.get("v");
   const revision = url.searchParams.get("r");
   const writeId = url.searchParams.get("w");
@@ -179,23 +181,25 @@ export async function handleFrozenPortraitRoute(request: Request, url: URL, chat
   if (!id || url.searchParams.getAll("v").length > 1 || (expected !== null && (!/^\d+$/.test(expected) || !Number.isSafeInteger(Number(expected))))) return err("invalid frozen portrait selector", 400);
   if (url.searchParams.getAll("r").length > 1 || (revision !== null && !isSha256Hex(revision))) return err("invalid portrait revision", 400);
   for (let attempt = 0; attempt < 3; attempt++) {
-    const frozen = await chats.castPortraitRef(id);
+    const frozen = await chats.castPortraitRef(id, member);
     if (!frozen) return err("portrait not found", 404);
     if (expected !== null && Number(expected) !== frozen.snapshotVersion) return err("scene portrait changed", 409);
     const chat = frozen.liveCardFallback ? await chats.getChat(id) : null;
     if (frozen.liveCardFallback && (!chat || chat.snapshotVersion !== frozen.snapshotVersion)) continue;
-    const live = chat && store.readPortraitAsset ? await store.readPortraitAsset("character", chat.cast.character.id) : null;
+    const pieceId = chat?.cast[member]?.id;
+    const live = pieceId && store.readPortraitAsset ? await store.readPortraitAsset(member, pieceId) : null;
     if (chat && ((revision !== null && live?.revision !== revision) || (writeId !== null && live?.writeId !== Number(writeId)))) return err("scene portrait changed", 409);
-    const asset = frozen.liveCardFallback ? live?.asset : frozen.ref;
+    const asset = frozen.liveCardFallback ? live?.asset : frozen.content ? { url: `/api/chats/portrait?${new URLSearchParams({ id, v: String(frozen.snapshotVersion), kind: member })}`, bytes: frozen.content.bytes.byteLength, mime: frozen.content.mime } : frozen.ref;
     let response: Response;
     if (metadata) {
       const pinned = asset && "url" in asset && live ? {
-        ...asset, url: `/api/chats/portrait?${new URLSearchParams({ id, v: String(frozen.snapshotVersion), r: live.revision, w: String(live.writeId) })}`,
+        ...asset, url: `/api/chats/portrait?${new URLSearchParams({ id, v: String(frozen.snapshotVersion), r: live.revision, w: String(live.writeId), ...(member === "persona" ? { kind: member } : {}) })}`,
       } : asset;
       response = request.method === "HEAD"
         ? new Response(null, { status: pinned ? 200 : 404, headers: { "cache-control": "no-store", "x-content-type-options": "nosniff" } })
         : json(pinned ? { asset: pinned, snapshotVersion: frozen.snapshotVersion, ...(live ? { revision: live.revision, version: live.version, writeId: live.writeId } : {}) } : null, pinned ? 200 : 404);
     }
+    else if (frozen.content) response = portraitContentResponse(frozen.content, request.method === "HEAD");
     else if (asset && "sha" in asset) {
       if (request.method === "HEAD") {
         const size = await store.assetSize?.(asset.sha);
@@ -213,13 +217,13 @@ export async function handleFrozenPortraitRoute(request: Request, url: URL, chat
         "content-length": String(asset.bytes), "cache-control": "no-store", "x-content-type-options": "nosniff",
       } });
     } else if (chat && store.readPortraitContent && request.method === "GET") {
-      response = portraitContentResponse(await store.readPortraitContent("character", chat.cast.character.id));
+      response = portraitContentResponse(pieceId ? await store.readPortraitContent(member, pieceId) : null);
     } else response = err("portrait not found", 404);
     if (chat && store.readPortraitAsset) {
-      const latest = await store.readPortraitAsset("character", chat.cast.character.id);
+      const latest = pieceId ? await store.readPortraitAsset(member, pieceId) : null;
       if (latest?.writeId !== live?.writeId || latest?.revision !== live?.revision || latest?.version !== live?.version) continue;
     }
-    const current = await chats.castPortraitRef(id);
+    const current = await chats.castPortraitRef(id, member);
     if (!current || current.snapshotVersion !== frozen.snapshotVersion) continue;
     response.headers.set("x-snapshot-version", String(frozen.snapshotVersion));
     return response;

@@ -59,8 +59,7 @@ ${RC} .scs:not([data-look~="noavatar"]) .msg .meta:not(:has(>:not(.ts))){display
 .scs .msg .prose{font-family:var(--font-body);line-height:1.85;color:color-mix(in srgb,var(--stage-card) 95%,transparent);text-shadow:0 1px 3px color-mix(in srgb,var(--stage-black) 70%,transparent)}
 .scs .msg.user .prose{color:var(--tone)}
 .scs .msg .hidtag{display:block;margin:4px 0 0;font:500 ${rcSize("10px")}/1.5 var(--font-ui);letter-spacing:.05em;text-transform:uppercase;color:color-mix(in srgb,var(--stage-warn) 60%,transparent)}
-.scs .msg .bub .acts{position:absolute;right:6px;bottom:6px;z-index:20;display:flex;flex-wrap:nowrap;gap:4px;margin:0;padding:4px;border-radius:var(--rc-radius-sm);background:${BLACK};border:1px solid ${EDGE};backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s}
-.scs .msg.user .bub .acts{right:8px;bottom:8px}
+.scs .msg .bub .acts{border-radius:var(--rc-radius-sm);background:${BLACK};border:1px solid ${EDGE};pointer-events:none}
 @media (hover:hover){.scs .msg:hover .bub .acts{opacity:1;pointer-events:auto}}
 .scs .msg.tap .bub .acts,.scs .msg .bub .acts.held,.scs .msg .bub .acts:focus-within{opacity:1;pointer-events:auto}
 .scs .msg .bub .acts .sep{width:1px;height:16px;align-self:center;margin:0 2px;background:color-mix(in srgb,var(--stage-card) 10%,transparent)}

@@ -7,10 +7,11 @@ import { lastAsUser, modelTakesPrefill, presetOptions, sceneOptions, presetWindo
 const preset = (over: Partial<PresetBody> = {}): PresetBody => ({ name: "P", prompts: [], ...over });
 
 describe("the window", () => {
-  test("RoleCall's resolver: a stated window, else 32,768; at most 200,000; 8,192 for the reply", () => {
+  test("a stated window up to two million, else 32,768; 8,192 for the reply", () => {
     expect(turnWindow(128_000)).toEqual({ context: 128_000, reply: 8_192, stated: true });
     expect(turnWindow(undefined)).toEqual({ context: 32_768, reply: 8_192, stated: false });
-    expect(turnWindow(2_000_000)).toEqual({ context: 200_000, reply: 8_192, stated: true });
+    expect(turnWindow(2_000_000)).toEqual({ context: 2_000_000, reply: 8_192, stated: true });
+    expect(turnWindow(3_000_000)).toEqual({ context: 2_000_000, reply: 8_192, stated: true });
   });
 
   test("a small stated window is never floored up, and the reply takes at most half of it", () => {

@@ -70,17 +70,17 @@ export function sceneOptions(preset: PresetBody | undefined, scene: SceneGenerat
 /** RoleCall's window when a model states none (context-budget-resolver.ts at the pin). */
 const FALLBACK_CONTEXT = 32_768;
 const CONTEXT_FLOOR = 16_384;
-const CONTEXT_CEILING = 200_000;
+export const MAX_CONTEXT = 2_000_000;
 
 /**
  * The window a turn fits into (turn-loop item 7), RoleCall's resolver for a key the person owns:
- * the model's stated window, else 32,768; at most 200,000. Two deviations keep a small model safe:
+ * the model's stated window, else 32,768; at most MAX_CONTEXT. Two deviations keep a small model safe:
  * the 16,384 floor applies only to the fallback, never below a window the model states, and the
  * reply reserve (RoleCall's 8,192) is at most half the window, so a small model still gets history.
  */
 export function turnWindow(stated: number | undefined): Window & { stated: boolean } {
   const known = typeof stated === "number" && Number.isFinite(stated) && stated > 0;
-  const context = known ? Math.min(stated, CONTEXT_CEILING) : Math.max(FALLBACK_CONTEXT, CONTEXT_FLOOR);
+  const context = known ? Math.min(stated, MAX_CONTEXT) : Math.max(FALLBACK_CONTEXT, CONTEXT_FLOOR);
   return { context, reply: Math.min(DEFAULT_MAX_TOKENS, Math.floor(context / 2)), stated: known };
 }
 

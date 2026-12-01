@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "docId": "reference/ui",
   "sourcePath": "docs/reference/ui.md",
-  "sourceHash": "sha256:1137dde32265ae831ed79af1899327ce4fecc473387d9245177286a7d3b3203c",
-  "semanticSummaryHash": "sha256:e9c621f1f712697bbb2fdc6f92355815f3f43d0ee08a34be96b95858b8e7df02",
+  "sourceHash": "sha256:43ee9e6f4f5e6df29fb5b10d6ef41bb9ea2fa0557bfebc8700902a39ab62f44a",
+  "semanticSummaryHash": "sha256:0cd93b08b57901e08a5334653e0a3f1eb7dba5ce1c370bae625b77c78a73609c",
   "verdict": "APPROVE",
-  "reviewer": "codex-independent-offering_revision_review",
-  "notes": "Independently reviewed changed Scenes summary against the source reference and reviewed layout owners. The add-picker list remains below its controls in a separate scroll area; Final Cut cards retain content height in the scrolling wing. Existing source versus packaged proof limits remain explicit.",
-  "reviewedAt": "2026-11-29T22:28:31.908Z"
+  "reviewer": "codex-vvs934-independent",
+  "notes": "Independently reviewed the updated source-bound UI reference and trimmed Scenes summary against VVS-934 implementation. Context control and generation share MAX_CONTEXT and retain model bounds; comment preprocessing preserves supported code literals and hides inline multiline and unfinished comments; frozen persona art uses bounded selected parts, stable message identity and the existing authenticated lease. Typography and action row descriptions match source. Summary distinguishes browser evidence from physical-phone, real-model and packaged verification.",
+  "reviewedAt": "2026-12-01T20:05:34.787Z"
 }

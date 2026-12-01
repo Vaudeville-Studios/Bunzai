@@ -40,11 +40,11 @@ describe("recall token budget (RoleCall's \"Retrieved lore token budget\", warn 
   test("it warns when a small window leaves under 512", () => {
     expect(find(run(one, settings, 2_047), "Recall token budget")).toMatchObject({ status: "warn", message: "511 tokens (a quarter of the 2,047 token window), which may be too low to hold useful entries" });
   });
-  test("it reads the share the turn really uses: a model that states no window gets RoleCall's 32,768, a stated one at most 200,000, and a preset can only shrink it", () => {
+  test("it reads the share the turn really uses: an unknown model gets 32,768, a stated window permits long contexts, and a preset can only shrink it", () => {
     const share = (context: number) => loreShareTokens(context, DEFAULT_LORE_SHARE);
     expect(share(turnWindow(undefined).context)).toBe(8_192);
     expect(share(presetWindow(turnWindow(undefined), { name: "P", prompts: [], samplers: { maxContext: 4_000 } }).context)).toBe(1_000);
-    expect(share(presetWindow(turnWindow(1_000_000), undefined).context)).toBe(50_000);
+    expect(share(presetWindow(turnWindow(1_000_000), undefined).context)).toBe(250_000);
     const budgetOf = (context: number) => find(run(one, settings, context), "Recall token budget")!.message;
     expect(budgetOf(turnWindow(undefined).context)).toBe("8,192 tokens (a quarter of the 32,768 token window)");
   });

@@ -33,7 +33,7 @@ const quill: PresetBody = {
   systemPrompts: { assistantPrefill: "{{char}}:" },
 };
 
-async function scene(library: Record<string, PresetBody>, model = "vera-1") {
+async function scene(library: Record<string, PresetBody>, model = "vera-1", context = 32_000) {
   let now = 1_000;
   const chats = memoryChatStore(() => now);
   const chat = await chats.createChat({ title: "Night", cast: { character: { id: "vera", version: 1 } }, snapshot: { character: vera } });
@@ -50,7 +50,7 @@ async function scene(library: Record<string, PresetBody>, model = "vera-1") {
   const deps = { runtime: createTurnRuntime(),
     chats,
     state: memoryStateStore(),
-    connect: async (): Promise<Connected | null> => ({ provider, kind: "openrouter", context: 32_000 }),
+    connect: async (): Promise<Connected | null> => ({ provider, kind: "openrouter", context }),
     readPreset: async (id: string) => library[id] ?? null,
     readLorebook: async () => null,
     now: () => (now += 10),
@@ -65,6 +65,16 @@ async function scene(library: Record<string, PresetBody>, model = "vera-1") {
 }
 
 describe("a scene with a preset", () => {
+  test("the committed send uses a long preset window bounded by its actual model", async () => {
+    for (const [modelContext, expected] of [[1_048_576, 1_000_000], [128_000, 128_000]] as const) {
+      const s = await scene({ quill }, "vera-1", modelContext);
+      await s.chats.setPreset(s.chat.id, { kind: "preset", id: "quill", toggles: {}, samplers: { maxContext: 1_000_000 } });
+      await s.turn();
+      expect(s.sent).toHaveLength(1);
+      const reply = (await s.chats.readMessages(s.chat.activeBranchId, { limit: 50 })).messages.at(-1)!;
+      expect(await s.chats.swipeTrace(reply.id, reply.swipes[reply.current]!.id)).toMatchObject({ window: { context: expected, stated: true } });
+    }
+  });
   test("sends the preset's prompts, samplers, merging mode, reply cap, and prefill", async () => {
     const s = await scene({ quill });
     await s.chats.setPreset(s.chat.id, { kind: "preset", id: "quill", toggles: {}, samplers: {} });

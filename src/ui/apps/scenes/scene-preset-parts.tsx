@@ -8,6 +8,7 @@ import type { AppContext } from "../../app-contract";
 import type { PresetBody, PresetPrompt, PresetSamplers } from "../../../entities/preset/schema";
 import type { ChatPresetSamplers } from "../../../stage/contracts/chat-store";
 import { DEFAULT_MAX_MESSAGES, estimateMessageWindow } from "../../../core/assembly/message-window";
+import { MAX_CONTEXT } from "../../../core/assembly/request";
 import { countText } from "../../../core/tokens";
 import { Ic, type IconName } from "../../_shared/ic";
 import { Slider } from "../../components/slider";
@@ -52,7 +53,7 @@ export const SLIDERS: readonly Slider[] = [
   { key: "topP", label: "Top P", min: 0, max: 1, step: 0.01, unset: 1, tone: "var(--deck-persona)", help: "Limits word choices by probability. Lower (0.1-0.5) = safer, more common words. Higher (0.9-1.0) = wider vocabulary. Most use 0.9-0.95. Works with Temperature." },
   { key: "topK", label: "Top K", min: 0, max: 200, step: 1, unset: 0, tone: "var(--stage-ok)", help: "Limits word choices to top N candidates. Lower (10-40) = consistent style. Higher (60-100) = more variety. 0 = disabled. Often used with Top P. Try 40-60 for balanced results." },
   { key: "maxTokens", label: "Max Response Length", min: 16, max: 16_384, step: 16, unset: 8_192, tone: "var(--deck-lorebook)", help: "Maximum length of AI responses in tokens (~4 chars/token). Lower (256-1024) = concise replies. Higher (2048-8192) = detailed, lengthy responses. Doesn't affect your input limit." },
-  { key: "maxContext", label: "Max Context", min: 1_024, max: 200_000, step: 1_024, unset: 200_000, tone: "var(--stage-warn)", help: "Maximum tokens the AI can 'see' at once, including system prompt, character info, chat history, and response. Never more than the model's own window: a larger value is cut to fit when the scene sends. Older messages are trimmed to fit this budget." },
+  { key: "maxContext", label: "Max Context", min: 1_024, max: MAX_CONTEXT, step: 1_024, unset: 200_000, tone: "var(--stage-warn)", help: "Maximum tokens the AI can 'see' at once, including system prompt, character info, chat history, and response. Never more than the model's own window: a larger value is cut to fit when the scene sends. Older messages are trimmed to fit this budget." },
   { key: "frequencyPenalty", label: "Frequency Penalty", min: -2, max: 2, step: 0.01, unset: 0, tone: "var(--stage-text-dim)", help: "Lowers the odds of a word in proportion to how often it has already appeared. Positive values cut repetition; negative values invite it." },
   { key: "presencePenalty", label: "Presence Penalty", min: -2, max: 2, step: 0.01, unset: 0, tone: "var(--stage-text-dim)", help: "Lowers the odds of any word that has appeared at all. Positive values push toward new topics; negative values stay on the current one." },
 ];

@@ -41,7 +41,21 @@ export function snapshotMethods(database: StageDatabase, cipher: CellCipher, cod
       for (const item of captured.parts) parts.push({ ...item.part, blobs: await openLightBlobSnapshot(cipher, item.blobs) });
       return { snapshot: codec.light(parts, true), snapshotVersion: captured.version };
     },
-    async castPortraitRef(chatId) {
+    async castPortraitRef(chatId, member = "character") {
+      if (member === "persona") return database.transaction(() => {
+        const row = liveChat(chatId);
+        if (!row) return null;
+        const parts = codec.personaPortraitParts.flatMap((name) => {
+          const part = readLightPartBoundedAt(statement, cipher, "snapshot", docOf(chatId), name, row.snapshot_version, codec.portraitPartBytes);
+          if (part.status !== "ok") {
+            if (part.status === "too-large") throw new DamagedDataError("piece_parts.cell", "persona portrait metadata exceeds its read limit");
+            return [];
+          }
+          snapshotLightBlobsAt(statement, cipher, "snapshot", docOf(chatId), name, row.snapshot_version, codec.portraitBlobKeys({ name, text: part.text }), []);
+          return [{ name, text: part.text }];
+        });
+        return { snapshotVersion: row.snapshot_version, ...codec.personaPortrait(parts), liveCardFallback: row.snapshot_version === 0 };
+      });
       const captured = database.transaction(() => {
         const row = liveChat(chatId);
         if (!row) return null;

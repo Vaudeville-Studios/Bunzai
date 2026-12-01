@@ -47,7 +47,7 @@ const INLINE = new RegExp(
     "\\*([^*]+)\\*", // 6 *action*
     "[\"\\u201C]([^\"\\u201D]+)[\"\\u201D]", // 7 "speech"
     "(?<![A-Za-z0-9_])_([^_\\n]{1,500})_(?![A-Za-z0-9_])", // 8 _italic_
-    "(<\\/?[A-Za-z][A-Za-z0-9-]*(?:\\s[^<>]{0,1000})?\\/?>)", // 9 an HTML tag
+    "(<\\/?[A-Za-z][A-Za-z0-9:_-]*(?:\\s[^<>]{0,1000})?\\/?>)", // 9 HTML passed to the sanitizer
     "https?:\\/\\/[^\\s<>\"\\u201C\\u201D]{1,2000}", // bare URL
   ].join("|"),
   "g",
@@ -97,6 +97,8 @@ const STYLE_CLOSE = /<\/style\s*>/i;
 const STYLE_TAG = /<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi;
 const TAG = /<(\/?)([A-Za-z][A-Za-z0-9-]*)(?:\s[^<>]*)?(\/?)>/g;
 const VOID = new Set(["br", "hr", "img", "wbr", "col", "input", "source", "track", "area", "base", "link", "meta"]);
+// Consume code before comments, including unfinished comments in streaming prose.
+const COMMENT_OR_CODE = /^ {0,3}```[^\n]*\n[\s\S]*?^ {0,3}```[^\n]*(?=\n|$)|`[^`\n]{1,500}`|<!--[\s\S]*?(?:-->|(?![\s\S]))/gm;
 
 /** Open minus close tags in `s`, ignoring void and self-closed ones. */
 function tagDepth(s: string): number {
@@ -135,7 +137,7 @@ function mergeCards(blocks: Block[]): Block[] {
  * while a reply streams); a `<style>` inside an HTML block is lifted out of it the same way.
  */
 export function parseBlocks(text: string): Block[] {
-  const lines = text.replace(/\r\n?/g, "\n").split("\n");
+  const lines = text.replace(/\r\n?/g, "\n").replace(COMMENT_OR_CODE, (part) => part.startsWith("<!--") ? "" : part).split("\n");
   const blocks: Block[] = [];
   let lastClose = -1; // the last line holding a </style>, found once so unclosed openers cost nothing
   for (let j = lines.length - 1; j >= 0 && lastClose < 0; j--) if (STYLE_CLOSE.test(lines[j]!)) lastClose = j;

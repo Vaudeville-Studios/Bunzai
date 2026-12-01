@@ -48,7 +48,7 @@ function ProsceniumTitle({ state, pieces }: { state: TitleState; pieces?: PieceS
           <div className={styles.importLink}><Button variant="quiet" size="sm" disabled={closing} onClick={importPiece}>Have a character or world already? Bring it in →</Button></div>
         </div>
         <div className={styles.floor}>
-          <Proscenium label="Now playing" art={recent && pieces ? <SceneArt ctx={{ pieces }} chatId={recent.id} characterId={recent.cast.character.id} snapshotVersion={recent.snapshotVersion} hasArt={recent.hasPortrait} name={recent.characterName} trimTop /> : <div className={styles.emptyScreen}><Ic name="lucide:film" /><span>Your next scene</span></div>}>
+          <Proscenium label="Now playing" art={recent && pieces ? <SceneArt ctx={{ pieces }} chatId={recent.id} pieceId={recent.cast.character.id} snapshotVersion={recent.snapshotVersion} hasArt={recent.hasPortrait} name={recent.characterName} trimTop /> : <div className={styles.emptyScreen}><Ic name="lucide:film" /><span>Your next scene</span></div>}>
             <span className={styles.kicker}>{sceneState}</span>
             {recent ? <>
               <h2>{recent.title}</h2>

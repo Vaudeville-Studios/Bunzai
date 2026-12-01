@@ -337,13 +337,13 @@ export function ScenePage({ ctx, chatId, navigationTicketId = null, loadId = nul
   // build an element makes a fresh object every time, which alone would defeat Bubble's memo no
   // matter how stable its other props are. Above the early return below: hooks run unconditionally.
   const timestamps = showTimestamps(ctx.prefs.get(SHOW_TIMESTAMPS_KEY)); const stampOf = useStampOf(displayContext);
-  const userInitial = (personaName || "You").charAt(0).toUpperCase(); const accents = useSceneAccents(scene, ctx.prefs); const userArtFor = useUserArt();
+  const userInitial = (personaName || "You").charAt(0).toUpperCase(); const accents = useSceneAccents(scene, ctx.prefs); const userArtFor = useUserArt(ctx, scene, personaName);
   const decor = useTranscriptDecor({ on: messenger, rows, prefs: ctx.prefs, chatId, personaName, characterName: name, shown: shown.byId, regexed });
   const notes = useReplyNotes({ ctx, chatId, chat: scene?.chat, committed: turn.committed, rows, on: messenger, onInspect: () => openWing("context") });
   const charArt = useMemo<JSX.Element>(
     () => (
       <div className="por">
-        {scene ? <ZoomArt ctx={ctx} chatId={chatId} characterId={scene.chat.cast.character.id} snapshotVersion={scene.chat.snapshotVersion} hasArt={scene.hasPortrait} name={name} /> : <span className="ini">{userInitial}</span>}
+        {scene ? <ZoomArt ctx={ctx} chatId={chatId} pieceId={scene.chat.cast.character.id} snapshotVersion={scene.chat.snapshotVersion} hasArt={scene.hasPortrait} name={name} /> : <span className="ini">{userInitial}</span>}
       </div>
     ),
     [scene, ctx, chatId, name, userInitial],
@@ -411,7 +411,7 @@ export function ScenePage({ ctx, chatId, navigationTicketId = null, loadId = nul
               <Bubble key={m.id} id={m.id} n={n} user={user} who={author} tone={user ? USER_TONE : CHAR_TONE}
                 live={onLive || continuing} {...think.props} last={isLast} footer={footer} stamp={stamp} {...facts}
                 {...(showVersions ? { vIndex: index, vCount: count, vNew: isLast && turn.landed === m.id && peek?.id === m.id, vBusy: busy, onVersion: dispatchVersion } : {})} {...(isLast ? { busy, onRegenerate: dispatchRegenerate } : {})} {...(showVersions && swipeCount(m) > 1 ? { onCompare: dispatchCompare } : {})} {...(m === continueReply && continuable ? { onContinue: dispatchContinue } : {})} {...(askable && m === lastRow?.m ? { onAskAgain: dispatchAskAgain } : {})} {...(!user && n > 1 ? { onGuided: dispatchGuided, guidance: gen?.guidance } : {})} {...(!user ? { onExpand: beginExpand } : {})} onCorrect={correct} {...(!user && gen?.finalCut ? { finalCut: gen.finalCut, onFinalCut: finalCut.open } : {})}
-                art={user ? userArtFor(author.charAt(0).toUpperCase()) : charArt} text={text} {...(regexed.has(m.id) && !onLive ? { copyText: shown.byId.get(m.id) ?? raw } : {})} editing={editing?.id === m.id ? editing.text : undefined}
+                art={user ? userArtFor(author, m.persona) : charArt} text={text} {...(regexed.has(m.id) && !onLive ? { copyText: shown.byId.get(m.id) ?? raw } : {})} editing={editing?.id === m.id ? editing.text : undefined}
                 menu={menu?.id === m.id ? menu.which : null} onMenu={dispatchMenu}
                 {...history.bubble(m.id, menu?.id === m.id ? menu.which : null)}
                 onEdit={dispatchEdit} onEditChange={dispatchEditChange}

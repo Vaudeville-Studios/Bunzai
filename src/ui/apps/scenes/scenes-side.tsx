@@ -59,7 +59,7 @@ function FavCarousel({ ctx, favorites, onOpen }: { ctx: AppContext; favorites: S
       <div className="fav-slide">
         <Card kind="art" data-part="scenes.fav.open" vars={tone} onClick={() => onOpen(s.id)}>
           <div className="fav-art">
-            <SceneArt ctx={ctx} chatId={s.id} characterId={s.cast.character.id} snapshotVersion={s.snapshotVersion} hasArt={s.hasPortrait} name={s.characterName} />
+            <SceneArt ctx={ctx} chatId={s.id} pieceId={s.cast.character.id} snapshotVersion={s.snapshotVersion} hasArt={s.hasPortrait} name={s.characterName} />
             <div className="fav-ov">
               <div className="fav-who"><span className="fav-av">{s.characterName.charAt(0).toUpperCase()}</span><b>{s.characterName}</b><i>{sinceShort(s.updatedAt, Date.now())}</i></div>
               <div className="fav-title">{s.title}</div>
@@ -113,7 +113,7 @@ function RecentRow({ ctx, s, focusKey, onOpen }: { ctx: AppContext; s: SceneSumm
   const tone = accentVars(s.accent ?? "var(--accent)") as ToneVars;
   return (
     <ListRow data-pick={focusKey} vars={tone} onClick={onOpen}
-      leading={<span className="rec-art"><SceneArt ctx={ctx} chatId={s.id} characterId={s.cast.character.id} snapshotVersion={s.snapshotVersion} hasArt={s.hasPortrait} name={s.characterName} /></span>}
+      leading={<span className="rec-art"><SceneArt ctx={ctx} chatId={s.id} pieceId={s.cast.character.id} snapshotVersion={s.snapshotVersion} hasArt={s.hasPortrait} name={s.characterName} /></span>}
       label={s.title} subtitle={s.characterName}
       meta={<>{s.takeCount > 1 && <span className="rec-pip" />}<time>{sinceShort(s.updatedAt, Date.now())}</time></>} />
   );
@@ -136,7 +136,7 @@ function CastTileButton({ ctx, t, focusKey, on, onSelect }: { ctx: AppContext; t
   return (
     <Tile kind="thumb" data-part="scenes.cast.tile" data-pick={focusKey} vars={tone} selected={on} label={t.name} title={`${t.name}: ${t.count} ${t.count === 1 ? "scene" : "scenes"}`}
       badge={t.playing ? <span title="Now playing"><Ic name="lucide:play" size={10} /></span> : undefined} onClick={onSelect}
-      art={<span className="cr-art"><SceneArt ctx={ctx} chatId={t.latestSceneId} characterId={t.characterId} snapshotVersion={t.snapshotVersion} hasArt={t.hasPortrait} name={t.name} /></span>} />
+      art={<span className="cr-art"><SceneArt ctx={ctx} chatId={t.latestSceneId} pieceId={t.characterId} snapshotVersion={t.snapshotVersion} hasArt={t.hasPortrait} name={t.name} /></span>} />
   );
 }
 

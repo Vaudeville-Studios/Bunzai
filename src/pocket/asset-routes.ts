@@ -68,28 +68,32 @@ export async function handlePocketAsset(request: Request, url: URL, store: Studi
   if (path === "/api/chats/portrait-ref" || path === "/api/chats/portrait") {
     if (request.method !== "GET" && request.method !== "HEAD") return error("portrait method is not supported", 405);
     const id = url.searchParams.get("id") ?? "", version = url.searchParams.get("v");
+    const member = url.searchParams.get("kind") ?? "character";
+    if (url.searchParams.getAll("kind").length > 1 || (member !== "character" && member !== "persona")) return error("invalid cast portrait kind");
     const revisions = url.searchParams.getAll("r"), writes = url.searchParams.getAll("w");
     if (!id || url.searchParams.getAll("v").length > 1 || (version !== null && (!/^\d+$/.test(version) || !Number.isSafeInteger(Number(version))))) return error("invalid frozen portrait selector");
     if (revisions.length > 1 || writes.length > 1 || revisions.some((x) => !isSha256Hex(x)) || writes.some((x) => !/^\d+$/.test(x) || !Number.isSafeInteger(Number(x)))) return error("invalid portrait receipt");
     for (let attempt = 0; attempt < 3; attempt++) {
-      const frozen = await chats.castPortraitRef(id);
+      const frozen = await chats.castPortraitRef(id, member);
       if (!isOpen()) return error("browser studio is closed", 423);
       if (!frozen) return error("portrait not found", 404);
       if (version !== null && Number(version) !== frozen.snapshotVersion) return error("scene portrait changed", 409);
       const chat = frozen.liveCardFallback ? await chats.getChat(id) : null;
       if (!isOpen()) return error("browser studio is closed", 423);
       if (frozen.liveCardFallback && (!chat || chat.snapshotVersion !== frozen.snapshotVersion)) continue;
-      const live = chat && store.readPortraitAsset ? await store.readPortraitAsset("character", chat.cast.character.id) : null;
+      const pieceId = chat?.cast[member]?.id;
+      const live = pieceId && store.readPortraitAsset ? await store.readPortraitAsset(member, pieceId) : null;
       if (!isOpen()) return error("browser studio is closed", 423);
       if (live && (revisions[0] !== undefined && revisions[0] !== live.revision || writes[0] !== undefined && Number(writes[0]) !== live.writeId)) return error("scene portrait changed", 409);
-      const asset = frozen.liveCardFallback ? live?.asset : frozen.ref;
+      const asset = frozen.liveCardFallback ? live?.asset : frozen.content ? { url: `/api/chats/portrait?${new URLSearchParams({ id, v: String(frozen.snapshotVersion), kind: member })}`, bytes: frozen.content.bytes.byteLength } : frozen.ref;
       let response: Response;
       if (path.endsWith("-ref")) {
-        const pinned = asset && "url" in asset && live ? { ...asset, url: `/api/chats/portrait?${new URLSearchParams({ id, v: String(frozen.snapshotVersion), r: live.revision, w: String(live.writeId) })}` } : asset;
+        const pinned = asset && "url" in asset && live ? { ...asset, url: `/api/chats/portrait?${new URLSearchParams({ id, v: String(frozen.snapshotVersion), r: live.revision, w: String(live.writeId), ...(member === "persona" ? { kind: member } : {}) })}` } : asset;
         response = request.method === "HEAD"
           ? new Response(null, { status: pinned ? 200 : 404, headers: { "cache-control": "no-store", "x-content-type-options": "nosniff" } })
           : json(pinned ? { asset: pinned, snapshotVersion: frozen.snapshotVersion, ...(live ? { revision: live.revision, version: live.version, writeId: live.writeId } : {}) } : null, pinned ? 200 : 404);
       }
+      else if (frozen.content) response = assetBytesResponse(frozen.content.bytes, frozen.content.sha, request.method === "HEAD") ?? error("unsupported portrait bytes", 415);
       else if (asset && "sha" in asset && store.assetSize && store.readAsset) {
         const size = await store.assetSize(asset.sha);
         if (!isOpen()) return error("browser studio is closed", 423);
@@ -103,17 +107,17 @@ export async function handlePocketAsset(request: Request, url: URL, store: Studi
         }
       } else if (asset && "url" in asset && request.method === "HEAD" && Number.isSafeInteger(asset.bytes)) {
         response = new Response(null, { headers: { "content-length": String(asset.bytes), "cache-control": "no-store", "x-content-type-options": "nosniff" } });
-      } else if (chat && store.readPortraitContent && request.method === "GET") {
-        const content = await store.readPortraitContent("character", chat.cast.character.id);
+      } else if (pieceId && store.readPortraitContent && request.method === "GET") {
+        const content = await store.readPortraitContent(member, pieceId);
         if (!isOpen()) return error("browser studio is closed", 423);
         response = content && live && sameReceipt(content, live) ? assetBytesResponse(content.bytes, content.sha) ?? error("unsupported portrait bytes", 415) : error("portrait changed", 409);
       } else response = error("portrait not found", 404);
-      if (chat && live && store.readPortraitAsset) {
-        const latest = await store.readPortraitAsset("character", chat.cast.character.id);
+      if (pieceId && live && store.readPortraitAsset) {
+        const latest = await store.readPortraitAsset(member, pieceId);
         if (!isOpen()) return error("browser studio is closed", 423);
         if (!latest || !sameReceipt(latest, live)) continue;
       }
-      const current = await chats.castPortraitRef(id);
+      const current = await chats.castPortraitRef(id, member);
       if (!isOpen()) return error("browser studio is closed", 423);
       if (!current || current.snapshotVersion !== frozen.snapshotVersion) continue;
       response.headers.set("x-snapshot-version", String(frozen.snapshotVersion));

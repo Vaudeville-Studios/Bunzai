@@ -10,6 +10,8 @@ import type { AppContext } from "../../app-contract";
 import { artCache } from "../../_shared/art-cache";
 import { installDom, type InstalledDom } from "../../_shared/test-dom";
 import { PortraitZoom, ZoomArt } from "./scene-portrait-zoom";
+import { useUserArt } from "./cast/use-user-art";
+import type { OpenScene } from "../../../studio/scenes";
 
 /** Reports every observed element as visible at once, so the art loads without layout. */
 class SeeAll {
@@ -73,8 +75,28 @@ const ctx = { pieces: { snapshot: () => undefined, isSeeded: () => false, getGen
 const unmount = (flushSync: FlushSync): void => { flushSync(() => root.unmount()); host.remove(); };
 
 describe("portrait click-to-zoom", () => {
+  test("same-name historical persona stamps and explicit no-persona messages keep their own fallback", async () => {
+    const scene = { chat: { id: "cast-identities", snapshotVersion: 2, cast: { persona: { id: "none", name: "Chi" } } } } as unknown as OpenScene;
+    function Avatars() {
+      const art = useUserArt(ctx, scene, "Chi");
+      return <>{[
+        ["current", art("Chi", { id: "none", name: "Chi" })],
+        ["historical", art("Chi", { id: "different", name: "Chi" })],
+        ["none", art("Chi", null)],
+        ["legacy", art("Chi", undefined)],
+      ].map(([id, node]) => <div key={id as string} data-avatar={id as string}>{node}</div>)}</>;
+    }
+    const flushSync = await mount(<Avatars />);
+    try {
+      expect(host.querySelector('[data-avatar="current"] img')).not.toBeNull();
+      expect(host.querySelector('[data-avatar="legacy"] img')).not.toBeNull();
+      expect(host.querySelector('[data-avatar="historical"] .ini')?.textContent).toBe("C");
+      expect(host.querySelector('[data-avatar="none"] .ini')?.textContent).toBe("C");
+      expect(requested.some((url) => url.includes("kind=persona"))).toBe(true);
+    } finally { unmount(flushSync); }
+  });
   test("the click opens the gallery lightbox titled for the character, with Download and Close and no Use as background (whether the enlarged picture paints is not proven here: jsdom cannot decode the stub bytes)", async () => {
-    const flushSync = await mount(<ZoomArt ctx={ctx} chatId="c1" characterId="k1" snapshotVersion={2} hasArt name="Vera" />);
+    const flushSync = await mount(<ZoomArt ctx={ctx} chatId="c1" pieceId="k1" snapshotVersion={2} hasArt name="Vera" />);
     expect(dom.window.document.querySelector(".sgl")).toBeNull();
     await settle(flushSync, 100);
     expect(requested.some((u) => u.includes("/api/chats/portrait?id=c1&v=2"))).toBe(true);
@@ -104,7 +126,7 @@ describe("portrait click-to-zoom", () => {
   });
 
   test("a scene without art keeps its initial and offers nothing to enlarge", async () => {
-    const flushSync = await mount(<ZoomArt ctx={ctx} chatId="c1" characterId="k1" snapshotVersion={2} hasArt={false} name="vera" />);
+    const flushSync = await mount(<ZoomArt ctx={ctx} chatId="c1" pieceId="k1" snapshotVersion={2} hasArt={false} name="vera" />);
     expect(host.querySelector("button[data-part='scene.portrait.zoom']")).toBeNull();
     expect(host.querySelector(".ini")?.textContent).toBe("V");
     unmount(flushSync);

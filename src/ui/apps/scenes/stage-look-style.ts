@@ -1,17 +1,18 @@
 /**
  * What the Stage look paints on the scene (stage-look-core.ts lookRoot): the Type act's size, line height, face and colours, the
  * Message act's spacing and avatars, Compact Mode, the Chat Theme, collapsed wings and their edge indicator, wing labels and the
- * streaming fade-in. Every rule is gated on a `data-look` flag or `data-chat-theme` on the scene root, and carries the same
- * specificity as a theme variant and comes after them, so a setting beats the variant and an unset one changes nothing.
+ * streaming fade-in. Rules are gated on `data-look` or `data-chat-theme` on the scene root. Typography has enough
+ * specificity to beat both chrome and Messenger defaults; an unset choice leaves those defaults in place.
  * Bubble opacity is read by the bubble paint itself (bubble-opacity.ts).
  */
 const L = (flag: string): string => `html .scs[data-look~="${flag}"]`;
 const T = (theme: string): string => `html .scs[data-chat-theme="${theme}"]`;
+const typography = (flag: string): string => `html:root .scs[data-look~="${flag}"] [data-part="scene.message"].msg .prose`;
 
 export const STAGE_LOOK_STYLE = `
-${L("size")} .prose{font-size:var(--bk-msg-size)}
-${L("lh")} .prose{line-height:var(--bk-msg-lh)}
-${L("font")} .prose{font-family:var(--bk-msg-font)}
+${typography("size")}{font-size:var(--bk-msg-size)}
+${typography("lh")}{line-height:var(--bk-msg-lh)}
+${typography("font")}{font-family:var(--bk-msg-font)}
 ${L("color")} .msg:not(.user) .prose{color:var(--bk-msg-color)}
 ${L("color-user")} .msg.user .prose{color:var(--bk-msg-color-user)}
 /* a speaker tint is an inline style on the quote, so only !important can put the chosen dialogue colour over it */

@@ -220,10 +220,10 @@ export function BlockList({
     }, [focusedIndex, dragIndex]),
     initialRect: FALLBACK_VIEWPORT,
   });
+  const selectedIndex = rows.findIndex((row) => row.kind === "block" && row.block.id === selectedId);
   useEffect(() => {
-    const index = rows.findIndex((row) => row.kind === "block" && row.block.id === selectedId);
-    if (index >= 0) virtualizer.scrollToIndex(index, { align: "auto" });
-  }, [rows, selectedId, virtualizer]);
+    if (selectedIndex >= 0) virtualizer.scrollToIndex(selectedIndex, { align: "auto" });
+  }, [selectedIndex, selectedId, virtualizer]);
 
   const onKeyDown = (ev: KeyboardEvent<HTMLDivElement>): void => {
     const key = document.activeElement?.closest<HTMLElement>("[data-pick]")?.dataset["pick"];

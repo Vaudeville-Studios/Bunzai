@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29",
+  "generated": "2026-12-01",
   "count": 143,
   "pages": [
     {
@@ -398,9 +398,9 @@
       "docId": "reference/components",
       "status": "APPROVED",
       "verdict": "APPROVE",
-      "reviewer": "docs-review-haiku",
-      "sourceHash": "sha256:3287a2e42917bae7da329d02c75c70fe98c8ddd5498cb0c7e6525e9cd771af1e",
-      "semanticSummaryHash": "sha256:ae9683f6ff77332418c0ccf6a0e7bc4ed71ce79ae57ba5c7fce482fd40234238"
+      "reviewer": "codex-vvs934-independent",
+      "sourceHash": "sha256:fb65515d15dcd19e0c1ebe86e76286fc44368f8f425c6e12418cbe422252fdbb",
+      "semanticSummaryHash": "sha256:a4353187c2f496597039f819d46e45b608565ee1e1ab04c71d88ad2760bcf1b7"
     },
     {
       "docId": "reference/concepts/bundles",
@@ -1134,9 +1134,9 @@
       "docId": "reference/ui",
       "status": "APPROVED",
       "verdict": "APPROVE",
-      "reviewer": "codex-independent-offering_revision_review",
-      "sourceHash": "sha256:1137dde32265ae831ed79af1899327ce4fecc473387d9245177286a7d3b3203c",
-      "semanticSummaryHash": "sha256:e9c621f1f712697bbb2fdc6f92355815f3f43d0ee08a34be96b95858b8e7df02"
+      "reviewer": "codex-vvs934-independent",
+      "sourceHash": "sha256:43ee9e6f4f5e6df29fb5b10d6ef41bb9ea2fa0557bfebc8700902a39ab62f44a",
+      "semanticSummaryHash": "sha256:0cd93b08b57901e08a5334653e0a3f1eb7dba5ce1c370bae625b77c78a73609c"
     },
     {
       "docId": "reference/updates",

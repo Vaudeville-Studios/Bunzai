@@ -26,6 +26,24 @@ async function allMessages(chats: ChatStore, takeId: string, expectedVersion: nu
   }
 }
 
+/** Check the whole proposed restore before changing the active journal or moving any messages. */
+export async function matchesCutHistory(session: AsyncSessionHandle, records: CoreSceneRecords, branchId: string, rows: Message[]): Promise<boolean> {
+  const { path } = await session.view();
+  if (path.length !== rows.length) return false;
+  for (const [index, core] of path.entries()) {
+    const row = rows[index]!;
+    if (row.role !== core.role || !!row.hidden !== !!core.hidden || row.current !== core.swipe.index || row.swipes.length !== core.swipe.count) return false;
+    const siblings = await session.messageSiblings(core.id);
+    if (siblings.length !== row.swipes.length) return false;
+    for (const [i, sibling] of siblings.entries()) {
+      const swipe = row.swipes[i]!;
+      const link = await records.messageIdentityFor(session.id, sibling.id, branchId);
+      if (link?.messageId !== row.id || link.swipeId !== swipe.id || siblingText(sibling) !== swipe.content) return false;
+    }
+  }
+  return true;
+}
+
 export async function reconcileCoreProjection(chats: ChatStore, records: CoreSceneRecords, sceneId: string, sessionId: string, session: AsyncSessionHandle, repairDeferredGreeting = false): Promise<number> {
   const chat = await chats.getChat(sceneId);
   if (!chat) throw new StudioConflictError("the scene is gone");

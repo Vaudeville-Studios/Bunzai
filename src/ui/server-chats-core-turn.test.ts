@@ -385,7 +385,26 @@ test("on a core scene, the prompt regex holds the turn for the page, and what th
   expect(request).not.toContain("Any storms?");
 });
 
-test("on a core scene, a cut leaves rp-core's next request, a restore in place puts it back, and a restore after moving on becomes its own take", async () => {
+test("restoring a reply before its cut question leaves the take open and recoverable", async () => {
+  const r = await rig({ core: true });
+  const { chatId, open } = await coreSceneWithReply(r);
+  const full = await open();
+  const chats = libraryFor(r.store.studioPath())!.chats;
+  const branch = (await chats.getChat(chatId))!.activeBranchId;
+  const cut = async (messageId: string) => {
+    expect((await r.post("/api/chats/cut", { chatId, messageId, scope: "one", expectedVersion: (await open()).branchVersion })).status).toBe(200);
+    return (await chats.readMessages(branch, { limit: 100 })).messages.find(m => m.id === messageId)!.cut!.id;
+  };
+  const reply = await cut(full.messages.at(-1)!.id);
+  const question = await cut(full.messages.at(-2)!.id);
+  const restore = async (cutId: string) => r.post("/api/chats/restore-cut", { chatId, cutId, expectedVersion: (await open()).branchVersion });
+  expect((await restore(reply)).status).toBe(409);
+  expect((await restore(question)).status).toBe(200);
+  expect((await restore(reply)).status).toBe(200);
+  expect((await open()).messages.map(m => m.id)).toEqual(full.messages.map(m => m.id));
+});
+
+test.each([false, true])("cut, restore, move on and restore as a take (cut replacement: %s)", async (recut) => {
   const r = await rig({ core: true });
   const { chatId, open } = await coreSceneWithReply(r);
   await nextRequest(r, chatId, (await open()).branchVersion);
@@ -410,10 +429,13 @@ test("on a core scene, a cut leaves rp-core's next request, a restore in place p
   const movedRes = await r.post("/api/chats/send", { chatId, content: "Never mind.", greetingIndex: 0, expectedVersion: (await open()).branchVersion });
   if (movedRes.status !== 200) throw new Error(`send ${movedRes.status}: ${await movedRes.text()}`);
   const moved = (await movedRes.json()) as { branchVersion: number };
-  const restored = await r.post("/api/chats/restore-cut", { chatId, cutId, expectedVersion: moved.branchVersion });
+  const movedMessage = (await open()).messages.at(-1)!;
+  if (recut) expect((await r.post("/api/chats/cut", { chatId, messageId: movedMessage.id, scope: "one", expectedVersion: moved.branchVersion })).status).toBe(200);
+  const restored = await r.post("/api/chats/restore-cut", { chatId, cutId, expectedVersion: (await open()).branchVersion });
   if (restored.status !== 200) throw new Error(`${restored.status}: ${await restored.text()}`);
   expect((await chats.getChat(chatId))!.activeBranchId).not.toBe(mainTake);
   expect(await nextRequest(r, chatId, (await open()).branchVersion)).not.toContain("Never mind.");
   expect((await r.post("/api/chats/take", { chatId, branchId: mainTake })).status).toBe(200);
-  expect(await nextRequest(r, chatId, (await open()).branchVersion)).toContain("Never mind.");
+  if (!recut) expect(await nextRequest(r, chatId, (await open()).branchVersion)).toContain("Never mind.");
+  else expect((await open()).messages.filter(m => !(m as { cut?: unknown }).cut)).toHaveLength(now.messages.length - 2);
 });

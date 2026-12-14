@@ -750,6 +750,16 @@ Import (drop anywhere, the rail's Add button, plain-words receipts) lives here. 
 
 ## Scenes (the library's chats)
 
+The Control Booth portrait opens the gallery from its own frame. Cast shows the current
+character and persona portraits and lets you edit the character's Appearance. Nested details
+can follow ordinary message text on the next line. Quotes inside an explicit font color inherit it
+unless a speaker or appearance override supplies a color.
+
+On an RP-Core scene, restore earlier cuts before later replies. Bunzai checks the saved
+conversation and every swipe before restoring. If the retained history no longer matches,
+the restore stops and leaves the take unchanged. Writing past a cut can send its restore
+to a separate take even if you later cut the replacement messages too.
+
 Message font, size and line-height choices override the default chrome and Messenger typography for
 both speakers. Message action controls occupy a wrapping row below the prose, so showing the controls
 does not cover the message text. HTML comments, including multiline and unfinished streamed comments,

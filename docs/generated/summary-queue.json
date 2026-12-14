@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-01",
+  "generated": "2026-12-14",
   "targetChars": 90000,
   "totalPages": 143,
-  "totalSourceChars": 1752658,
+  "totalSourceChars": 1753440,
   "batches": [
     {
       "id": "batch-001",
@@ -840,7 +840,7 @@
     },
     {
       "id": "batch-012",
-      "sourceChars": 72908,
+      "sourceChars": 73012,
       "pages": [
         {
           "docId": "reference/formats/rolecall",
@@ -863,7 +863,7 @@
           "sourcePath": "docs/reference/formats/sillytavern.md",
           "sidecarPath": "docs/summaries/reference/formats/sillytavern.json",
           "sectionCount": 10,
-          "sourceChars": 23218,
+          "sourceChars": 23322,
           "status": "APPROVED"
         },
         {
@@ -1236,14 +1236,14 @@
     },
     {
       "id": "batch-018",
-      "sourceChars": 305643,
+      "sourceChars": 306321,
       "pages": [
         {
           "docId": "reference/ui",
           "sourcePath": "docs/reference/ui.md",
           "sidecarPath": "docs/summaries/reference/ui.json",
           "sectionCount": 36,
-          "sourceChars": 305643,
+          "sourceChars": 306321,
           "status": "APPROVED"
         }
       ]

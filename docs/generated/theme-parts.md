@@ -310,7 +310,7 @@
 | `scene.booth.tools.pick.<id>` | `ListRow` | `src/ui/apps/scenes/booth-tools.tsx` |
 | `scene.cast.add` | `div`, `form` | `src/ui/apps/scenes/cast/add-participant.tsx` |
 | `scene.cast.advanced` | `FormSection` | `src/ui/apps/scenes/cast/cast-character-tab.tsx` |
-| `scene.cast.appearance` | `FormSection` | `src/ui/apps/scenes/cast/cast-persona-tab.tsx` |
+| `scene.cast.appearance` | `FormSection`, `ProseSection` | `src/ui/apps/scenes/cast/cast-character-tab.tsx`, `src/ui/apps/scenes/cast/cast-persona-tab.tsx` |
 | `scene.cast.character` | `div` | `src/ui/apps/scenes/cast/cast-character-tab.tsx` |
 | `scene.cast.confirm` | `div` | `src/ui/apps/scenes/cast/cast-dialogs.tsx` |
 | `scene.cast.default` | `Button` | `src/ui/apps/scenes/cast/cast-persona-tab.tsx` |

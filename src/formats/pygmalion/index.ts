@@ -10,7 +10,7 @@ import type { CanonicalCharacter, CharacterBody, MediaAsset } from "../../entiti
 import { CANONICAL_SCHEMA_VERSION, canonicalId } from "../../core/canonical";
 import { buildSerializeReport } from "../../core/reports";
 import { readCardJson } from "../_shared/card-io";
-import { getVersion, pngSourceMedia, embedCardPng, portraitPngBytes } from "../_shared/png";
+import { getVersion, pngSourceMedia, embedCardPng, portraitOrCarrier } from "../_shared/png";
 import coverage, { jsonCoverage } from "./coverage";
 import { isRecord, optStr, type Rec } from "../../core/guards";
 
@@ -170,7 +170,7 @@ const adapter: CharacterAdapter = {
     // The current canonical portrait owns output. It may preserve source pixels, replace them with
     // another inline PNG, or clear them. Remote/archive refs stay data and are reported as dropped.
     const requestedExtension = context?.requestedExtension?.toLowerCase();
-    const portrait = requestedExtension === "json" ? null : portraitPngBytes(entity.body);
+    const portrait = requestedExtension === "json" ? null : portraitOrCarrier(entity);
     if (portrait) {
       try {
         // Through the shared writer, so the keyword decision lives in ONE place. Pygmalion cards are

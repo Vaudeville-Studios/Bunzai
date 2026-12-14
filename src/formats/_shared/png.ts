@@ -154,3 +154,16 @@ export function embedCardPng(portrait: Uint8Array, charaJson: string, ccv3Json?:
     : [["ccv3", ccv3Json], ["chara", charaJson]];
   return replaceCharacterChunks(portrait, chunks);
 }
+
+/**
+ * The card's portrait, or else the PNG it was imported from. The Studio keeps an imported card's art
+ * only as that source carrier and shows it as the portrait, so a PNG-only host must fall back to it.
+ * A portrait set on the card wins over the carrier: it is the newer, deliberate choice of art.
+ */
+export function portraitOrCarrier(entity: import("../../entities/character/schema").CanonicalCharacter): Uint8Array | null {
+  // Pygmalion imports the pixels as an editable portrait. Removing it must also remove the art.
+  if (entity.body.media.portrait || entity.original?.pygmalion) return portraitPngBytes(entity.body);
+  const carriers = Object.values(entity.original ?? {}).map((entry) => entry?.sourceMedia);
+  const carrier = carriers.find((media) => media?.mime === "image/png");
+  return carrier ? portraitPngBytes({ media: { portrait: { ref: `data:image/png;base64,${carrier.b64}` } } }) : null;
+}

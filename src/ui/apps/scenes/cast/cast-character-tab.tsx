@@ -71,7 +71,7 @@ export function CharacterForm({ ctx, id, chatId, chat, editor, summary, art, ver
       <CastHero icon="mdi:drama-masks" eyebrow="Edit character" title="Identity &" emphasis="Details" sub="Stage name, casting card, prompts, lorebooks: every page in this character's dossier." />
       <div className="cw-body">
         <CastPortrait
-          art={src ? <img ref={ref as never} src={src} alt={name} /> : null}
+          artRef={ref} art={src ? <img src={src} alt={name} /> : null}
           standIn={name.charAt(0).toUpperCase() || "?"}
           chip="Now playing" name={name || "Unnamed Character"}
           upload={editor.uploads.uploadAsset}
@@ -112,6 +112,7 @@ export function CharacterForm({ ctx, id, chatId, chat, editor, summary, art, ver
                   onSignature={(s) => set("presentation.gradientColors")([s.hex, ...gradient.slice(1)])} /></div>
             </FormSection>
             <ProseSection data-part="scene.cast.description" title="Description" icon="lucide:scroll-text" tone="var(--deck-pack)" value={get("identity.description")} onChange={set("identity.description")} placeholder="Who is this character? Backstory, appearance..." />
+            <ProseSection data-part="scene.cast.appearance" title="Appearance" icon="lucide:eye" tone="var(--deck-pack)" value={get("persona.appearance")} onChange={set("persona.appearance")} placeholder="Build, distinguishing features..." />
             <ProseSection data-part="scene.cast.personality" title="Personality" icon="lucide:heart" tone="var(--deck-lorebook)" value={get("persona.personality")} onChange={set("persona.personality")} placeholder="How do they think and behave? Traits, quirks..." />
             <ProseSection data-part="scene.cast.scenario" title="Scenario" icon="lucide:clapperboard" tone="var(--deck-regex)" rows={2} value={get("persona.scenario")} onChange={set("persona.scenario")} placeholder="The setting or situation for roleplay..." />
             <ProseSection data-part="scene.cast.first-message" title="First Message" icon="lucide:message-circle" tone="var(--deck-preset)" value={get("greetings.firstMessage")} onChange={set("greetings.firstMessage")} placeholder="The opening message when a chat begins..." />

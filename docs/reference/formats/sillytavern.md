@@ -12,7 +12,8 @@ related: [reference/architecture, reference/entities/character, guide/platforms/
 SillyTavern is the de-facto standard ecosystem for local AI roleplay. bunzai reads and writes its Character
 Card V1, V2, and V3 cards and its standalone world info (worldbook) files. The card is carried either as a
 `.json` file or embedded in a `.png` via base64 text chunks. The character codec writes `.json` by
-default and `.png` when an export asks for one. V3 PNGs carry the full V3 JSON in `ccv3` and a
+default and `.png` when an export asks for one. PNG export uses the selected PNG portrait or,
+if no portrait is set, the original imported PNG artwork. V3 PNGs carry the full V3 JSON in `ccv3` and a
 V2-shaped backfill in `chara`; the other codecs here - worldbook, regex, persona, quick reply, preset, prompt format - write `.json`.
 
 The format is one folder, `src/formats/sillytavern/`, whose `index.ts` default-exports these codecs

@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "docId": "reference/ui",
   "sourcePath": "docs/reference/ui.md",
-  "sourceHash": "sha256:43ee9e6f4f5e6df29fb5b10d6ef41bb9ea2fa0557bfebc8700902a39ab62f44a",
-  "semanticSummaryHash": "sha256:0cd93b08b57901e08a5334653e0a3f1eb7dba5ce1c370bae625b77c78a73609c",
+  "sourceHash": "sha256:1e0e1a0809c270d00abcd050bb1069c8e4f43356ed071a18f96bc2df9098dedf",
+  "semanticSummaryHash": "sha256:130878fae0fd69fc84f32e5bdb66fa04998c6eef457cc6ed7eaa9ede4b822bdc",
   "verdict": "APPROVE",
-  "reviewer": "codex-vvs934-independent",
-  "notes": "Independently reviewed the updated source-bound UI reference and trimmed Scenes summary against VVS-934 implementation. Context control and generation share MAX_CONTEXT and retain model bounds; comment preprocessing preserves supported code literals and hides inline multiline and unfinished comments; frozen persona art uses bounded selected parts, stable message identity and the existing authenticated lease. Typography and action row descriptions match source. Summary distinguishes browser evidence from physical-phone, real-model and packaged verification.",
-  "reviewedAt": "2026-12-01T20:05:34.787Z"
+  "reviewer": "independent-reviewer",
+  "notes": "Scenes describes the Control Booth portrait frame, Cast portraits and Appearance, nested disclosures, dialogue colors, and the order for restoring cuts.",
+  "reviewedAt": "2026-12-14T17:53:46.016Z"
 }

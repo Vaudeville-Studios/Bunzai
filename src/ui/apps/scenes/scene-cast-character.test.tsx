@@ -32,7 +32,7 @@ afterAll(() => installed.teardown());
 const card = (tags: string[] = ["lighthouse"]) => ({
   schemaVersion: "1", kind: "character", id: "vera",
   body: {
-    identity: { name: "Marguerite Vane", description: "Weathered." }, persona: {}, prompts: {}, greetings: {}, examples: {}, media: {}, attribution: {},
+    identity: { name: "Marguerite Vane", description: "Weathered." }, persona: { appearance: "Green eyes" }, prompts: {}, greetings: {}, examples: {}, media: {}, attribution: {},
     discovery: { tags, rating: "mature" },
   },
 });
@@ -132,6 +132,7 @@ function enter(flushSync: FlushSync, el: HTMLInputElement): void {
 describe("Cast wing: Character tab, RoleCall's footer and dials", () => {
   test("an edit turns Saved into Save Draft, and saving sends the one changed field with the revision it read", async () => {
     const flushSync = await mount();
+    expect([...host.querySelectorAll("textarea")].some((field) => field.value === "Green eyes")).toBe(true);
     expect(byText("Saved")?.disabled).toBe(true);
     await press(flushSync, byText("After Dark"));
     expect(byText("Save Draft")?.disabled).toBe(false);

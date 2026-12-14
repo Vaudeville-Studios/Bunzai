@@ -21,12 +21,12 @@ import type { EmitContext } from "../../core/adapter";
 import { recOr, type Rec } from "../../core/guards";
 import type { CanonicalCharacter } from "../../entities/character/schema";
 import { characterCardJsons } from "../sillytavern";
-import { embedCardPng, portraitPngBytes } from "./png";
+import { embedCardPng, portraitOrCarrier } from "./png";
 import { CARD_SPEC_V2, wrapV2, type TavernData } from "./tavern-fields";
 
 /** Why a character cannot become a PNG card, or null when it can. */
 export function pngCardRefusal(entity: CanonicalCharacter): string | null {
-  return portraitPngBytes(entity.body) ? null : "this card has no PNG portrait to carry it";
+  return portraitOrCarrier(entity) ? null : "this card has no PNG portrait to carry it";
 }
 
 /**
@@ -37,7 +37,7 @@ export function pngCardRefusal(entity: CanonicalCharacter): string | null {
  * whole point: `original` may be empty and this still produces a card every app can open.
  */
 export function characterPngCard(entity: CanonicalCharacter): Uint8Array {
-  const portrait = portraitPngBytes(entity.body);
+  const portrait = portraitOrCarrier(entity);
   if (!portrait) throw new Error(`png card: ${pngCardRefusal(entity) ?? "unavailable"}`);
   const output = characterCardJsons(entity);
   return embedCardPng(portrait, output.v2Backfill ?? output.text, output.v2Backfill === undefined ? undefined : output.text);
@@ -56,18 +56,6 @@ export function v2CardObject(entity: CanonicalCharacter, context?: EmitContext):
   const fields = recOr(recOr(recOr(recOr(recOr(card.data).extensions).vaudeville).escrow).fields);
   delete fields.assets;
   return card.spec === CARD_SPEC_V2 ? card : { ...wrapV2(card as TavernData) };
-}
-
-/**
- * The card's portrait, or else the PNG it was imported from. The Studio keeps an imported card's art
- * only as that source carrier and shows it as the portrait, so a PNG-only host must fall back to it.
- * A portrait set on the card wins over the carrier: it is the newer, deliberate choice of art.
- */
-function portraitOrCarrier(entity: CanonicalCharacter): Uint8Array | null {
-  const carriers = Object.values(entity.original ?? {}).map((entry) => entry?.sourceMedia);
-  const carrier = carriers.find((media) => media?.mime === "image/png");
-  return portraitPngBytes(entity.body)
-    ?? (carrier ? portraitPngBytes({ media: { portrait: { ref: `data:image/png;base64,${carrier.b64}` } } }) : null);
 }
 
 /** `card` embedded under `chara` alone (no `ccv3`). Throws when there is no PNG art; the export boundary names the target. */

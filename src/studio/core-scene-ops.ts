@@ -8,7 +8,7 @@ import { Engine, Refusal } from "rp-core";
 import type { ChatStore } from "../stage/contracts/chat-store";
 import type { CoreSceneRecords } from "../stage/store/sqlite/core-record-store";
 import { checkCoreProjection, syncCoreCast } from "./core-scene";
-import { reconcileCoreProjection } from "./core-scene-projection";
+import { matchesCutHistory, reconcileCoreProjection } from "./core-scene-projection";
 import type { CoreTurnOwner } from "./core-turn-owner";
 import { StudioConflictError, StudioValidationError } from "./errors";
 import { WHOLE_BRANCH } from "./scene-branch";
@@ -86,20 +86,25 @@ export async function restoreCoreCut(chats: ChatStore, records: CoreSceneRecords
   const linked = await records.sceneFor(input.sceneId), chat = await chats.getChat(input.sceneId);
   if (!linked || chat?.activeBranchId !== linked.branchId) throw new StudioConflictError("The scene or its active take changed; reload it and try again.");
   const all = (await chats.readMessages(linked.branchId, { limit: WHOLE_BRANCH })).messages;
-  const end = all.filter((message) => message.cut?.id === input.cutId).sort((a, b) => a.seq - b.seq).at(-1);
+  const cut = all.filter(message => message.cut?.id === input.cutId);
+  const end = cut.at(-1);
   if (!end) throw new StudioValidationError("the Trash no longer holds that cut");
-  const kept = (await records.sessionsOfMessage(linked.branchId, end.id)).find((id) => id !== linked.sessionId);
-  if (!kept) throw new StudioConflictError("that cut has no rp-core history to put back");
-  const inPlace = !all.some((message) => !message.cut && message.seq > end.seq);
-  const branchVersion = (await chats.listBranches(input.sceneId)).find((take) => take.id === linked.branchId)?.version;
-  if (branchVersion !== input.expectedVersion) throw new StudioConflictError("The scene changed; reload it and try again.");
-  if (inPlace) await records.relinkTake(input.sceneId, linked.branchId, kept);
-  const back = await chats.restoreCut(linked.branchId, input.cutId, { expectedVersion: input.expectedVersion });
-  if (!back) throw new StudioConflictError("the Trash no longer holds that cut");
-  // Restored on a new take: that take continues on the session that kept the cut.
-  if (!inPlace) await records.linkTake(input.sceneId, linked.branchId, back.branchId, kept);
+  const rows = [...all.filter(message => !message.cut && message.seq < cut[0]!.seq), ...cut];
   const take = await Engine.openWithRecordStore({ home, recordStore: records, lane: "manual" });
-  try { await reconcileCoreProjection(chats, records, input.sceneId, kept, await take.session(kept)); }
+  try {
+    for (const kept of await records.sessionsOfMessage(linked.branchId, end.id)) {
+      if (kept === linked.sessionId) continue;
+      const session = await take.session(kept);
+      if (!await matchesCutHistory(session, records, linked.branchId, rows)) continue;
+      const back = await chats.restoreCut(linked.branchId, input.cutId, { expectedVersion: input.expectedVersion });
+      if (!back) throw new StudioConflictError("the Trash no longer holds that cut");
+      if (back.branchId === linked.branchId) await records.relinkTake(input.sceneId, linked.branchId, kept);
+      else await records.linkTake(input.sceneId, linked.branchId, back.branchId, kept);
+      await reconcileCoreProjection(chats, records, input.sceneId, kept, session);
+      return;
+    }
+    throw new StudioConflictError("The earlier messages have changed. Restore any earlier cuts first, then try again.");
+  }
   finally { await take.close(); }
 }
 

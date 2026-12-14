@@ -78,6 +78,11 @@ async function mount(text: string): Promise<HTMLElement> {
   return host;
 }
 
+test("nested disclosures stay together after a line of prose", async () => {
+  const el = await mount("Status\n<details><summary>Outer</summary>\n\n<details><summary>Inner</summary>\n\nHidden\n</details>\n</details>");
+  expect(el.querySelector("details details")?.textContent).toContain("Hidden");
+});
+
 test("markdown, actions, speech and sanitized html render through the one component", async () => {
   const el = await mount('# Title\n\n*waves* "hi" **bold** `code`\n\n- a\n- b\n\n<span style="color:red">red</span>');
   expect(el.querySelector("h1")?.textContent).toBe("Title");

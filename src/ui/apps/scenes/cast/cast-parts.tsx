@@ -77,8 +77,8 @@ export function CastFooter({ dirty, saving, busy, note, what, saveLabel, onSave,
 
 /** The tall portrait column: art or a stand-in, a change-image button, the "now" chip, and the caller's captions. */
 /** The tall portrait column: art or a stand-in, a change-image button, the now chip, and the caller's captions. */
-export function CastPortrait({ art, standIn, chip, name, lines, topLeft, upload, onPick, children }: {
-  art: JSX.Element | null; standIn: ReactNode; chip: string; name: string; lines: ReactNode; topLeft?: ReactNode;
+export function CastPortrait({ artRef, art, standIn, chip, name, lines, topLeft, upload, onPick, children }: {
+  artRef: React.RefCallback<Element>; art: JSX.Element | null; standIn: ReactNode; chip: string; name: string; lines: ReactNode; topLeft?: ReactNode;
   upload?: AssetUpload; onPick?(asset: MediaAsset): void; children?: ReactNode;
 }): JSX.Element {
   const file = useRef<HTMLInputElement>(null);
@@ -90,7 +90,7 @@ export function CastPortrait({ art, standIn, chip, name, lines, topLeft, upload,
   };
   return (
     <div className="cw-por" data-part="scene.cast.portrait">
-      <div className="img">{art ?? <span className="standin">{standIn}</span>}</div>
+      <div className="img" ref={artRef}>{art ?? <span className="standin">{standIn}</span>}</div>
       <div className="tl">{topLeft}</div>
       {onPick && (
         <div className="tr">

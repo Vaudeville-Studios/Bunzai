@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "docId": "reference/formats/sillytavern",
   "sourcePath": "docs/reference/formats/sillytavern.md",
-  "sourceHash": "sha256:d73e341b5cc681910aae991da0e72a3e702f9e81128c981bfa8085b2a675b84c",
-  "semanticSummaryHash": "sha256:314f97caaceab47d81689e5b8829865a0e2d691f23fc116262cb90c1f7b35898",
+  "sourceHash": "sha256:5707f2ec4d730f48ec5735d5fd00534a4e291addf8b6eaf0b92c017a9af22c14",
+  "semanticSummaryHash": "sha256:0849f8d4f9c8c1da66c308f18fabce7e0ef35e124bb5f2e7c9e89d6e32442df7",
   "verdict": "APPROVE",
-  "reviewer": "public-luna-06",
-  "notes": "Read the full current sidecar and changed Markdown sections against prior baseline; visually inspected the synthetic 1x1 carrier and checked sample provenance notes. DisplayIndex statement now describes the synthetic fixture only and explicitly disclaims real-corpus observation; retained structure attribution is limited to the scaffold, with historical-repository caveat. Summary states the PNG is synthetic, not a real-corpus sample. Focused author check passed.",
-  "reviewedAt": "2026-10-30T19:32:18.620Z"
+  "reviewer": "independent-reviewer",
+  "notes": "SillyTavern PNG export uses the selected PNG portrait or the original imported card artwork when no portrait is set. JSON remains the default.",
+  "reviewedAt": "2026-12-14T17:53:48.939Z"
 }

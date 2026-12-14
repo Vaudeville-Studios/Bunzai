@@ -58,6 +58,7 @@ export const SCENE_STYLE = `
 .scs .prose{font:400 16px/1.6 var(--font-body);color:color-mix(in srgb,var(--stage-card) 95%,transparent);white-space:normal}
 .scs .prose{position:relative;isolation:isolate;contain:paint;overflow-wrap:anywhere}
 .scs .prose .blk+.blk{margin-top:20px}.scs .prose p{margin:0}.scs .prose p+p{margin-top:20px}
+.scs .prose font[color] q{color:inherit}
 .scs .prose q{quotes:'"' '"';color:var(--tone)}
 .scs .prose h1,.scs .prose h2,.scs .prose h3{margin:0;font-family:var(--font-fancy);font-weight:600;line-height:1.3}
 .scs .prose h1{font-size:1.35em}.scs .prose h2{font-size:1.2em}.scs .prose h3{font-size:1.05em}

@@ -76,7 +76,7 @@ export function PersonaForm({ ctx, id, editor, summary, art, stats, defaultId, b
       <CastHero icon="mdi:account-circle-outline" eyebrow="Identity & Details" title="Your" emphasis="Persona" sub="The character you play opposite the cast: name, look, voice, history, and how it's injected into the prompt." />
       <div className="cw-body">
         <CastPortrait
-          art={src ? <img ref={ref as never} src={src} alt={body.name} /> : null}
+          artRef={ref} art={src ? <img src={src} alt={body.name} /> : null}
           standIn={emoji || body.name.charAt(0).toUpperCase()}
           chip="Now live" name={body.name || "Unnamed persona"}
           upload={editor.uploads.uploadAsset}

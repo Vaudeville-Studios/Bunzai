@@ -333,7 +333,7 @@ describe("exporting through the route", () => {
     return { schemaVersion: "1", kind: "character", id: "vera", body, original: {} };
   };
 
-  const exportAs = async (targetId: string, extension?: string) => {
+  const exportAs = async (targetId: string, extension?: string, entity = card()) => {
     const dir = await mkdtemp(join(tmpdir(), "vaude-export-"));
     const sec = filledSec();
     const handler = createHandler(new StudioStore(dir), new SettingsStore(dir), undefined, sec);
@@ -341,12 +341,23 @@ describe("exporting through the route", () => {
       method: "POST",
       token: sec.token,
       contentType: "application/json",
-      body: JSON.stringify({ entity: card(), targetId, ...(extension ? { extension } : {}) }),
+      body: JSON.stringify({ entity, targetId, ...(extension ? { extension } : {}) }),
     }));
     const out = await res.json() as { suggestedExtension?: string; text?: string; bytesB64?: string; error?: string };
     await rm(dir, { recursive: true, force: true });
     return { status: res.status, out };
   };
+
+  test("a PNG imported with its art in the source carrier can be printed again", async () => {
+    await loadFormats();
+    const entity = { schemaVersion: "1", kind: "character", id: "vera", body: dataToBody({ name: "Vera" } as never),
+      original: { sillytavern: { raw: { name: "Vera" }, unmapped: {}, sourceMedia: { mime: "image/png", b64: carrier.toString("base64") } } } };
+    for (const target of ["sillytavern", "rolecall", "pygmalion"]) {
+      const got = await exportAs(target, "png", entity);
+      expect(got.out.error).toBeUndefined();
+      expect(got.out.suggestedExtension).toBe("png");
+    }
+  });
 
   test("ASKING FOR PNG GETS PNG, and asking for nothing still gets json", async () => {
     const asJson = await exportAs("sillytavern");

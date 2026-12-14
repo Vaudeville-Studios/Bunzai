@@ -173,7 +173,8 @@ export function parseBlocks(text: string): Block[] {
         continue;
       }
     }
-    if (para.length === 0 && BLOCK_TAG.test(line)) {
+    if (BLOCK_TAG.test(line)) {
+      flush();
       const buf: string[] = [line];
       let depth = tagDepth(line);
       while (i + 1 < lines.length && (depth > 0 || (lines[i + 1] ?? "").trim() !== "")) {

@@ -15,7 +15,7 @@ import presetCodec from "./preset";
 import promptFormatCodec from "./promptformat";
 import { CANONICAL_SCHEMA_VERSION, canonicalId } from "../../core/canonical";
 import { isRecord } from "../../core/guards";
-import { embedCardPng, getVersion, pngSourceMedia, portraitPngBytes } from "../_shared/png";
+import { embedCardPng, getVersion, pngSourceMedia, portraitOrCarrier } from "../_shared/png";
 import { readCardJson } from "../_shared/card-io";
 import { assetsToMedia, applyMediaToTavernData } from "../_shared/assets";
 import {
@@ -190,7 +190,7 @@ const adapter: CharacterAdapter = {
      * most of what it writes is consumed by tools that want the text.
      */
     if (context?.requestedExtension?.toLowerCase() === "png") {
-      const portrait = portraitPngBytes(entity.body);
+      const portrait = portraitOrCarrier(entity);
       if (!portrait) {
         throw new Error("sillytavern: PNG export needs the card to have a PNG portrait");
       }

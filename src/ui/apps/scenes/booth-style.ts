@@ -82,7 +82,7 @@ export const BOOTH_STYLE = `
 .scs .bth-sec .prop-row small{display:block;font-size:var(--rc-text-10, 10px);color:var(--rc-zinc-300)}
 .scs .bth-nav{display:flex;flex-direction:column;align-items:center;margin:16px 16px 0;padding:20px;text-align:center;border:1px solid color-mix(in srgb,var(--w) 19%,transparent);border-radius:var(--rc-radius-sm);background:linear-gradient(180deg,color-mix(in srgb,var(--w) 9%,transparent) 0%,transparent 78%),color-mix(in srgb,var(--rc-zinc-950) 80%,transparent)}
 .scs .bth-nav>b{font:600 1.125rem/1.75rem var(--font-ui);letter-spacing:.025em;color:var(--stage-card)}
-.scs .bth-portrait{display:block;width:80px;height:80px;margin-bottom:12px;overflow:hidden;border:1px solid var(--w);border-radius:var(--rc-radius-full);background:var(--rc-zinc-950);box-shadow:0 0 20px color-mix(in srgb,var(--w) 25%,transparent)}
+.scs .bth-portrait{position:relative;display:block;width:80px;height:80px;margin-bottom:12px;overflow:hidden;border:1px solid var(--w);border-radius:var(--rc-radius-full);background:var(--rc-zinc-950);box-shadow:0 0 20px color-mix(in srgb,var(--w) 25%,transparent)}
 .scs .bth-portrait .por{position:static;width:100%;height:100%;box-shadow:none}
 .scs .bth-tagline{max-width:28rem;margin-top:4px;font:var(--rc-text-sm)/1.25rem var(--font-ui);color:var(--rc-zinc-300)}
 .scs .bth-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}

@@ -9,6 +9,9 @@ import { APP_ASSET_NAMES } from "../src/packaged-app";
 
 const workflowUrl = new URL("../.github/workflows/ci.yml", import.meta.url);
 const releaseUrl = new URL("../.github/workflows/release.yml", import.meta.url);
+const macosUrl = new URL("../.github/workflows/build-macos.yml", import.meta.url);
+const attachUrl = new URL("../.github/workflows/macos-attach.yml", import.meta.url);
+const text = async (url: URL): Promise<string> => (await Bun.file(url).text()).replace(/\r\n/g, "\n");
 
 const jobBlock = (workflow: string, name: string): string => {
   const normalized = workflow.replace(/\r\n/g, "\n");
@@ -45,7 +48,9 @@ test("scale evidence builds the matching helper before compiling the app", async
 });
 
 test("the release builds helpers for its Windows, Linux and macOS targets", async () => {
-  const release = (await Bun.file(releaseUrl).text()).replace(/\r\n/g, "\n");
+  // The macOS steps live in one shared workflow the release calls, so a late attach builds the same file.
+  const release = (await text(releaseUrl)) + (await text(macosUrl));
+  expect(jobBlock(await text(releaseUrl), "build-macos")).toContain("uses: ./.github/workflows/build-macos.yml");
   for (const flag of ["windows-x64", "linux-x64", "darwin-arm64"]) {
     expect(release).toContain(`bun sidecar/build.ts --target=${flag}`);
   }
@@ -60,7 +65,7 @@ test("the normal release publishes one Windows app, the Linux app bare and as a 
   expect(jobBlock(release, "build-linux")).toContain("bun run scripts/build-deb.ts");
   expect(jobBlock(release, "build-windows")).not.toContain("scale:timed");
   expect(jobBlock(release, "build-linux")).toContain(`cp dist/bunzai-cli-linux-x64 dist/${APP_ASSET_NAMES.linux}`);
-  expect(jobBlock(release, "build-macos")).toContain(`cp dist/bunzai-cli-darwin-arm64 dist/${APP_ASSET_NAMES.mac}`);
+  expect(jobBlock(await text(macosUrl), "build")).toContain(`cp dist/bunzai-cli-darwin-arm64 dist/${APP_ASSET_NAMES.mac}`);
   expect(publish).not.toContain("darwin-");
 });
 
@@ -72,6 +77,17 @@ test("a failed macOS build publishes Windows and Linux anyway, says so in the no
   expect(publish).toContain("This release has no macOS file");
   expect(publish).toContain("if: ${{ needs.build-macos.result != 'success' }}");
   expect(publish).toContain("gh issue create");
+});
+
+test("a release that published without its macOS file can get it later, built by the same steps", async () => {
+  const attach = await text(attachUrl);
+  expect(attach).toContain("workflow_dispatch:");
+  expect(jobBlock(attach, "build-macos")).toContain("uses: ./.github/workflows/build-macos.yml");
+  const body = jobBlock(attach, "attach");
+  expect(body).toContain(`gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --clobber ${APP_ASSET_NAMES.mac} SHA256SUMS`);
+  expect(body).toContain("This release has no macOS file");
+  expect(body).toContain("gh issue close");
+  expect(jobBlock(await text(macosUrl), "build")).toMatch(/actions\/setup-go@v\d+/);
 });
 
 test("every job that builds a helper has the Go toolchain to build it with", async () => {

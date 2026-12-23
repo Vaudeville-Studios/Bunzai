@@ -111,36 +111,9 @@ jobs:
 
   build-macos:
     needs: verify
-    runs-on: macos-15
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          submodules: recursive
-          ref: ${{ inputs.tag || github.ref_name }}
-      - uses: actions/setup-go@v6
-        with:
-          go-version-file: sidecar/go.mod
-          cache-dependency-path: sidecar/go.sum
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version-file: .bun-version
-      - run: bun install --frozen-lockfile
-      - name: Build the macOS app's embedded helper
-        run: bun sidecar/build.ts --target=darwin-arm64
-      - name: Build the macOS app
-        run: bun run scripts/build-desktop.ts --no-desktop --cli-targets=bun-darwin-arm64
-      - name: Name the normal macOS download
-        run: cp dist/bunzai-cli-darwin-arm64 dist/Bunzai-macOS
-      - name: Prove the macOS app is signed well enough to run, and runs
-        run: |
-          codesign --verify --strict dist/Bunzai-macOS
-          dist/Bunzai-macOS version
-      - uses: actions/upload-artifact@v4
-        with:
-          name: macos
-          path: dist/Bunzai-macOS
-          if-no-files-found: error
+    uses: ./.github/workflows/build-macos.yml
+    with:
+      tag: ${{ inputs.tag || github.ref_name }}
 
   publish:
     # A failed macOS build does not hold back Windows and Linux: they publish, the run stays red, and

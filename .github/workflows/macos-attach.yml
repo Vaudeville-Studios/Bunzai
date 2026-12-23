@@ -1,0 +1,54 @@
+name: macos-attach
+
+# Adds the macOS file to a release that published without one (GitHub sometimes has no macOS
+# runner free, and release.yml publishes Windows and Linux anyway). Builds the tag, uploads the
+# file, adds its checksum, drops the "no macOS file" warning and closes the alert issue.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag missing its macOS file (e.g. v0.1.65)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  build-macos:
+    uses: ./.github/workflows/build-macos.yml
+    with:
+      tag: ${{ inputs.tag }}
+
+  attach:
+    needs: build-macos
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: macos
+          path: dist
+      - name: Add the file and its checksum
+        run: |
+          cd dist
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern SHA256SUMS
+          grep -v ' Bunzai-macOS$' SHA256SUMS > sums || true
+          sha256sum Bunzai-macOS >> sums
+          mv sums SHA256SUMS
+          cat SHA256SUMS
+          gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --clobber Bunzai-macOS SHA256SUMS
+      - name: Drop the missing-file warning from the notes
+        run: |
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body > notes.md
+          grep -v '^\*\*This release has no macOS file' notes.md > notes-fixed.md || true
+          gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --notes-file notes-fixed.md
+      - name: Close the alert issue
+        run: |
+          gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"macOS build failed for ${RELEASE_TAG}\" in:title" --json number,title \
+            --jq ".[] | select(.title == \"macOS build failed for ${RELEASE_TAG}\") | .number" \
+            | while read -r n; do gh issue close "$n" --repo "$GITHUB_REPOSITORY"; done
